@@ -12,7 +12,7 @@ interface BudgetState {
       amount: number
       category: string
       description: string
-      type: 'income' | 'expense'
+      type: 'income' | 'expense' | 'deposit' | 'debt' | 'stock'
       date: string
     }
   ) => Promise<void>

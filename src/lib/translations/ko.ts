@@ -1,0 +1,80 @@
+const ko = {
+  // Navigation
+  nav_calendar: '캘린더',
+  nav_health: '건강',
+  nav_habits: '습관',
+  nav_budget: '예산',
+  nav_my: '마이',
+
+  // My Page
+  my_title: '마이',
+  my_subtitle: '계정 및 설정',
+  sign_out: '로그아웃',
+  language_currency_section: '언어 및 통화',
+  language_label: '언어',
+  display_currency_label: '표시 통화',
+  base_currency_label: '기준 통화',
+  base_currency_hint: '금액이 입력된 통화',
+  exchange_rate_toggle: '환율 적용',
+  exchange_rate_hint: '저장된 금액을 표시 통화로 환산',
+  rates_updated: '환율 업데이트됨',
+  updating_rates: '환율 업데이트 중...',
+  save: '저장',
+  cancel: '취소',
+
+  // Budget Page
+  budget_title: '예산',
+  income: '수입',
+  expenses: '지출',
+  balance: '잔액',
+  monthly_limit: '월 한도',
+  all_transactions: '전체 내역',
+  no_transactions: '거래 내역이 없습니다',
+  no_transactions_hint: '첫 번째 거래를 추가해보세요!',
+  loading: '불러오는 중...',
+  spending_by_category: '카테고리별 지출',
+  income_by_category: '카테고리별 수입',
+  deposits_by_category: '카테고리별 예금',
+  debt_by_category: '카테고리별 부채',
+  investments_by_category: '카테고리별 투자',
+  type_expense: '지출',
+  type_income: '수입',
+  type_deposit: '예금',
+  type_debt: '부채',
+  type_stock: '투자',
+  no_type_data: '이번 달 {0} 데이터가 없습니다',
+  no_type_selected: '위에서 유형을 선택하세요',
+  no_data_this_month: '이번 달 선택된 유형의 데이터가 없습니다',
+
+  // Health Page
+  health_title: '건강',
+  health_meal_btn: '식사',
+  health_workout_btn: '운동',
+  health_weight_btn: '체중',
+
+  // Habits Page
+  habits_no_habits: '아직 습관이 없습니다',
+  habits_no_habits_hint: '첫 번째 습관을 추가해 추적을 시작하세요!',
+  habits_daily_habits: '일일 습관',
+  habits_today_completion: '오늘 완료율',
+  habits_monthly_progress: '월간 진행률',
+  habits_completed_of: '{0}개 중 완료',
+  habits_goal: '목표',
+  habits_progress: '진행',
+  habits_habit_progress: '습관 진행률',
+  habits_top5: '상위 5개 습관',
+  habits_weekly_breakdown: '주간 현황',
+  habits_weekly_progress: '주간 진행률',
+  habits_overall: '전체',
+  habits_completion_rate: '— 주별 완료율',
+
+  // Calendar Page
+  calendar_no_date: '날짜를 선택하면 상세 정보를 볼 수 있습니다',
+  calendar_todos: '할 일',
+  calendar_events: '일정',
+  calendar_expenses: '지출',
+  calendar_no_events: '일정 없음',
+  calendar_no_todos: '할 일 없음',
+} as const
+
+export default ko

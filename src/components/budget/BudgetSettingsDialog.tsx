@@ -291,6 +291,45 @@ export default function BudgetSettingsDialog() {
 
           <div className="border-t border-slate-100" />
 
+          <div className="space-y-1">
+            <Label className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+              Deposit Categories
+            </Label>
+            <CategoryList
+              listId={`${dialogId}-deposit`}
+              categories={local.depositCategories}
+              onChange={(cats) => setLocal((prev) => ({ ...prev, depositCategories: cats }))}
+            />
+          </div>
+
+          <div className="border-t border-slate-100" />
+
+          <div className="space-y-1">
+            <Label className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+              Debt Categories
+            </Label>
+            <CategoryList
+              listId={`${dialogId}-debt`}
+              categories={local.debtCategories}
+              onChange={(cats) => setLocal((prev) => ({ ...prev, debtCategories: cats }))}
+            />
+          </div>
+
+          <div className="border-t border-slate-100" />
+
+          <div className="space-y-1">
+            <Label className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+              Stock Categories
+            </Label>
+            <CategoryList
+              listId={`${dialogId}-stock`}
+              categories={local.stockCategories}
+              onChange={(cats) => setLocal((prev) => ({ ...prev, stockCategories: cats }))}
+            />
+          </div>
+
+          <div className="border-t border-slate-100" />
+
           <div className="flex items-center gap-3">
             <Label htmlFor="monthly-limit" className="text-sm text-slate-700 whitespace-nowrap">
               Monthly limit

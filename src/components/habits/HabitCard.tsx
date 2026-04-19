@@ -1,8 +1,10 @@
-import { Trash2 } from 'lucide-react'
+import { useState } from 'react'
+import { Pencil, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useHabitStore } from '@/store/habitStore'
 import { useAuthStore } from '@/store/authStore'
 import type { Habit } from '@/lib/database.types'
+import EditHabitDialog from './EditHabitDialog'
 
 interface Props {
   habit: Habit
@@ -12,6 +14,7 @@ interface Props {
 export default function HabitCard({ habit, weekDays }: Props) {
   const { logs, toggleLog, deleteHabit } = useHabitStore()
   const user = useAuthStore((s) => s.user)
+  const [editOpen, setEditOpen] = useState(false)
 
   const isCompleted = (date: string) =>
     logs.some((l) => l.habit_id === habit.id && l.completed_date === date)
@@ -36,15 +39,26 @@ export default function HabitCard({ habit, weekDays }: Props) {
           />
           <span className="font-medium text-slate-800 text-sm">{habit.name}</span>
         </div>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-7 w-7 text-slate-400 hover:text-red-500"
-          onClick={() => deleteHabit(habit.id)}
-        >
-          <Trash2 size={14} />
-        </Button>
+        <div className="flex items-center gap-1">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-7 w-7 text-slate-400 hover:text-blue-500"
+            onClick={() => setEditOpen(true)}
+          >
+            <Pencil size={13} />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-7 w-7 text-slate-400 hover:text-red-500"
+            onClick={() => deleteHabit(habit.id)}
+          >
+            <Trash2 size={14} />
+          </Button>
+        </div>
       </div>
+      <EditHabitDialog habit={habit} open={editOpen} onOpenChange={setEditOpen} />
 
       <div className="flex gap-1.5">
         {weekDays.map((date) => {

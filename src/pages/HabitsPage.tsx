@@ -1,14 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight, Trash2 } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Pencil, Trash2 } from 'lucide-react'
 import { useHabitStore } from '@/store/habitStore'
 import { useAuthStore } from '@/store/authStore'
 import AddHabitDialog from '@/components/habits/AddHabitDialog'
+import EditHabitDialog from '@/components/habits/EditHabitDialog'
 import ProgressRing from '@/components/habits/ProgressRing'
-
-const MONTH_NAMES = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
-]
+import type { Habit } from '@/lib/database.types'
+import { useLocale, useT } from '@/lib/translations/index'
 
 const DOW_LABELS = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
 
@@ -27,6 +25,8 @@ function dowMon(jsDay: number) {
 
 
 export default function HabitsPage() {
+  const locale = useLocale()
+  const t = useT()
   const now = new Date()
   const todayStr = now.toISOString().split('T')[0]
   const nowYear = now.getFullYear()
@@ -34,6 +34,7 @@ export default function HabitsPage() {
 
   const [selYear, setSelYear] = useState(now.getFullYear())
   const [selMonth, setSelMonth] = useState(now.getMonth())
+  const [editingHabit, setEditingHabit] = useState<Habit | null>(null)
 
   const user = useAuthStore((s) => s.user)
   const { habits, logs, loading, fetchHabits, fetchLogs, subscribeRealtime, toggleLog, deleteHabit } =
@@ -206,7 +207,7 @@ export default function HabitsPage() {
           </button>
           <div className="text-center px-2">
             <span className="text-2xl font-light text-slate-700 lowercase">
-              {MONTH_NAMES[selMonth].toLowerCase()}
+              {new Date(selYear, selMonth).toLocaleDateString(locale, { month: 'long' })}
             </span>
             <span className="text-sm text-slate-400 ml-2">{selYear}</span>
           </div>
@@ -222,8 +223,8 @@ export default function HabitsPage() {
 
       {habits.length === 0 ? (
         <div className="text-center py-20">
-          <p className="text-slate-400 text-sm mb-1">No habits yet</p>
-          <p className="text-slate-300 text-xs">Add your first habit to start tracking!</p>
+          <p className="text-slate-400 text-sm mb-1">{t('habits_no_habits')}</p>
+          <p className="text-slate-300 text-xs">{t('habits_no_habits_hint')}</p>
         </div>
       ) : (
         <>
@@ -232,23 +233,23 @@ export default function HabitsPage() {
             {/* Today donut */}
             <div className="bg-white rounded-xl border border-slate-200 p-5 flex flex-col items-center gap-2">
               <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-widest">
-                Daily Habits
+                {t('habits_daily_habits')}
               </span>
               <ProgressRing percent={todayPercent} size={110} strokeWidth={11} color="#93c5fd">
                 <span className="text-xl font-bold text-slate-800">{todayPercent}%</span>
               </ProgressRing>
-              <span className="text-xs text-slate-400">today's completion</span>
+              <span className="text-xs text-slate-400">{t('habits_today_completion')}</span>
             </div>
 
             {/* Monthly stats */}
             <div className="bg-white rounded-xl border border-slate-200 p-5">
               <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-widest block mb-4">
-                Monthly Progress
+                {t('habits_monthly_progress')}
               </span>
               <div className="space-y-3">
                 <div className="text-center">
                   <div className="text-3xl font-bold text-slate-800">{totalCompleted}</div>
-                  <div className="text-xs text-slate-400">completed of {totalPossible} possible</div>
+                  <div className="text-xs text-slate-400">{t('habits_completed_of', String(totalPossible))}</div>
                 </div>
                 <div className="w-full bg-slate-100 rounded-full h-2">
                   <div
@@ -273,13 +274,13 @@ export default function HabitsPage() {
                       className="sticky left-0 text-left px-4 py-2.5 font-semibold text-slate-600 min-w-[150px] align-middle"
                       style={{ backgroundColor: '#dbeafe' }}
                     >
-                      Daily Habits
+                      {t('habits_daily_habits')}
                     </th>
                     <th
                       rowSpan={2}
                       className="px-3 py-2.5 font-semibold text-slate-600 text-center min-w-[44px] align-middle"
                     >
-                      Goal
+                      {t('habits_goal')}
                     </th>
                     {weekGroups.map((wg) => (
                       <th
@@ -331,13 +332,21 @@ export default function HabitsPage() {
                               className="h-2.5 w-2.5 rounded-full flex-shrink-0"
                               style={{ backgroundColor: habit.color }}
                             />
-                            <span className="text-slate-700 truncate max-w-[100px]">{habit.name}</span>
-                            <button
-                              onClick={() => deleteHabit(habit.id)}
-                              className="ml-auto text-slate-200 hover:text-red-400 transition-colors flex-shrink-0"
-                            >
-                              <Trash2 size={11} />
-                            </button>
+                            <span className="text-slate-700 truncate max-w-[80px]">{habit.name}</span>
+                            <div className="ml-auto flex items-center gap-0.5 flex-shrink-0">
+                              <button
+                                onClick={() => setEditingHabit(habit)}
+                                className="text-slate-200 hover:text-blue-400 transition-colors"
+                              >
+                                <Pencil size={10} />
+                              </button>
+                              <button
+                                onClick={() => deleteHabit(habit.id)}
+                                className="text-slate-200 hover:text-red-400 transition-colors"
+                              >
+                                <Trash2 size={11} />
+                              </button>
+                            </div>
                           </div>
                         </td>
                         <td className="px-3 py-2 text-center text-slate-400">{habit.goal}</td>
@@ -374,7 +383,7 @@ export default function HabitsPage() {
                     <td
                       className="sticky left-0 px-4 py-1 text-[10px] font-semibold text-slate-400 uppercase tracking-widest bg-white border-t border-slate-100"
                     >
-                      Progress
+                      {t('habits_progress')}
                     </td>
                     <td className="border-t border-slate-100" />
                     <td colSpan={daysInMonth} className="p-0 border-t border-slate-100">
@@ -406,7 +415,7 @@ export default function HabitsPage() {
             <div className="bg-white rounded-xl border border-slate-200 p-5">
               <div className="flex items-center justify-between mb-4">
                 <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-widest">
-                  Habit Progress
+                  {t('habits_habit_progress')}
                 </span>
                 <span className="text-xs text-slate-400">{totalCompleted} / {totalPossible}</span>
               </div>
@@ -444,7 +453,7 @@ export default function HabitsPage() {
               {/* Top 5 */}
               <div className="bg-white rounded-xl border border-slate-200 p-5">
                 <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-widest block mb-3">
-                  Top 5 Daily Habits
+                  {t('habits_top5')}
                 </span>
                 <div className="space-y-2.5">
                   {top5.map(({ habit, percent }, i) => (
@@ -466,7 +475,7 @@ export default function HabitsPage() {
               {/* Weekly bar breakdown */}
               <div className="bg-white rounded-xl border border-slate-200 p-5">
                 <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-widest block mb-3">
-                  Weekly Breakdown
+                  {t('habits_weekly_breakdown')}
                 </span>
                 <div className="flex gap-3 items-end">
                   {weeklyStats.map((ws) => (
@@ -500,9 +509,9 @@ export default function HabitsPage() {
           <div className="bg-white rounded-xl border border-slate-200 p-5">
             <div className="flex items-center gap-2 mb-5">
               <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-widest">
-                Weekly Progress
+                {t('habits_weekly_progress')}
               </span>
-              <span className="text-xs text-slate-300">— completion rate per week</span>
+              <span className="text-xs text-slate-300">{t('habits_completion_rate')}</span>
             </div>
             <div className="flex items-center gap-6 overflow-x-auto">
               {/* Overall donut */}
@@ -510,7 +519,7 @@ export default function HabitsPage() {
                 <ProgressRing percent={overallWeeklyPct} size={100} strokeWidth={10} color="#60a5fa">
                   <span className="text-lg font-bold text-slate-800">{overallWeeklyPct}%</span>
                 </ProgressRing>
-                <span className="text-[10px] text-slate-400 uppercase tracking-widest">Overall</span>
+                <span className="text-[10px] text-slate-400 uppercase tracking-widest">{t('habits_overall')}</span>
                 <span className="text-[10px] text-slate-300">
                   {weeklyStats.reduce((s, w) => s + w.completed, 0)} /{' '}
                   {weeklyStats.reduce((s, w) => s + w.possible, 0)}
@@ -542,6 +551,14 @@ export default function HabitsPage() {
             </div>
           </div>
         </>
+      )}
+
+      {editingHabit && (
+        <EditHabitDialog
+          habit={editingHabit}
+          open={true}
+          onOpenChange={(open) => { if (!open) setEditingHabit(null) }}
+        />
       )}
     </div>
   )

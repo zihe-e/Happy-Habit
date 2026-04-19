@@ -1,0 +1,80 @@
+const zh = {
+  // Navigation
+  nav_calendar: '日历',
+  nav_health: '健康',
+  nav_habits: '习惯',
+  nav_budget: '预算',
+  nav_my: '我的',
+
+  // My Page
+  my_title: '我的',
+  my_subtitle: '账户与设置',
+  sign_out: '退出登录',
+  language_currency_section: '语言与货币',
+  language_label: '语言',
+  display_currency_label: '显示货币',
+  base_currency_label: '基础货币',
+  base_currency_hint: '输入金额时使用的货币',
+  exchange_rate_toggle: '应用汇率',
+  exchange_rate_hint: '将储存金额换算为显示货币',
+  rates_updated: '汇率已更新',
+  updating_rates: '更新汇率中...',
+  save: '保存',
+  cancel: '取消',
+
+  // Budget Page
+  budget_title: '预算',
+  income: '收入',
+  expenses: '支出',
+  balance: '余额',
+  monthly_limit: '月度限额',
+  all_transactions: '全部交易',
+  no_transactions: '暂无交易记录',
+  no_transactions_hint: '添加您的第一笔交易吧！',
+  loading: '加载中...',
+  spending_by_category: '按类别支出',
+  income_by_category: '按类别收入',
+  deposits_by_category: '按类别存款',
+  debt_by_category: '按类别负债',
+  investments_by_category: '按类别投资',
+  type_expense: '支出',
+  type_income: '收入',
+  type_deposit: '存款',
+  type_debt: '负债',
+  type_stock: '投资',
+  no_type_data: '本月暂无{0}数据',
+  no_type_selected: '请在上方选择类型',
+  no_data_this_month: '本月所选类型暂无数据',
+
+  // Health Page
+  health_title: '健康',
+  health_meal_btn: '饮食',
+  health_workout_btn: '运动',
+  health_weight_btn: '体重',
+
+  // Habits Page
+  habits_no_habits: '暂无习惯',
+  habits_no_habits_hint: '添加您的第一个习惯开始追踪！',
+  habits_daily_habits: '每日习惯',
+  habits_today_completion: '今日完成率',
+  habits_monthly_progress: '月度进度',
+  habits_completed_of: '已完成 / {0} 次',
+  habits_goal: '目标',
+  habits_progress: '进度',
+  habits_habit_progress: '习惯进度',
+  habits_top5: '前5名习惯',
+  habits_weekly_breakdown: '每周概况',
+  habits_weekly_progress: '每周进度',
+  habits_overall: '总体',
+  habits_completion_rate: '— 每周完成率',
+
+  // Calendar Page
+  calendar_no_date: '选择日期查看详情',
+  calendar_todos: '任务',
+  calendar_events: '日程',
+  calendar_expenses: '支出',
+  calendar_no_events: '无日程',
+  calendar_no_todos: '无任务',
+} as const
+
+export default zh

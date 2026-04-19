@@ -21,10 +21,20 @@ import { useBudgetStore } from '@/store/budgetStore'
 import { useAuthStore } from '@/store/authStore'
 import { useBudgetSettingsStore } from '@/store/budgetSettingsStore'
 
+type TxType = 'expense' | 'income' | 'deposit' | 'debt' | 'stock'
+
+const TYPE_CONFIG: Record<TxType, { label: string; activeClass: string }> = {
+  expense:  { label: 'Expense',  activeClass: 'bg-red-500 text-white' },
+  income:   { label: 'Income',   activeClass: 'bg-green-500 text-white' },
+  deposit:  { label: 'Deposit',  activeClass: 'bg-blue-500 text-white' },
+  debt:     { label: 'Debt',     activeClass: 'bg-orange-500 text-white' },
+  stock:    { label: 'Stock',    activeClass: 'bg-purple-500 text-white' },
+}
+
 export default function AddTransactionDialog() {
   const { settings } = useBudgetSettingsStore()
   const [open, setOpen] = useState(false)
-  const [type, setType] = useState<'income' | 'expense'>('expense')
+  const [type, setType] = useState<TxType>('expense')
   const [amount, setAmount] = useState('')
   const [category, setCategory] = useState('')
   const [description, setDescription] = useState('')
@@ -33,9 +43,13 @@ export default function AddTransactionDialog() {
   const addTransaction = useBudgetStore((s) => s.addTransaction)
   const user = useAuthStore((s) => s.user)
 
-  const categories = type === 'income'
-    ? settings.incomeCategories.map((c) => c.name)
-    : settings.expenseCategories.map((c) => c.name)
+  const categoryMap: Record<TxType, string[]> = {
+    expense: settings.expenseCategories.map((c) => c.name),
+    income:  settings.incomeCategories.map((c) => c.name),
+    deposit: settings.depositCategories.map((c) => c.name),
+    debt:    settings.debtCategories.map((c) => c.name),
+    stock:   settings.stockCategories.map((c) => c.name),
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -69,25 +83,36 @@ export default function AddTransactionDialog() {
           <DialogTitle>New Transaction</DialogTitle>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4 mt-2">
-          <div className="flex rounded-lg overflow-hidden border border-slate-200">
-            <button
-              type="button"
-              onClick={() => { setType('expense'); setCategory('') }}
-              className={`flex-1 py-2 text-sm font-medium transition-colors ${
-                type === 'expense' ? 'bg-red-500 text-white' : 'text-slate-600 hover:bg-slate-50'
-              }`}
-            >
-              Expense
-            </button>
-            <button
-              type="button"
-              onClick={() => { setType('income'); setCategory('') }}
-              className={`flex-1 py-2 text-sm font-medium transition-colors ${
-                type === 'income' ? 'bg-green-500 text-white' : 'text-slate-600 hover:bg-slate-50'
-              }`}
-            >
-              Income
-            </button>
+          {/* Type toggle — 5 buttons in 2 rows */}
+          <div className="space-y-1">
+            <div className="flex rounded-lg overflow-hidden border border-slate-200">
+              {(['expense', 'income', 'deposit'] as TxType[]).map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => { setType(t); setCategory('') }}
+                  className={`flex-1 py-2 text-sm font-medium transition-colors ${
+                    type === t ? TYPE_CONFIG[t].activeClass : 'text-slate-600 hover:bg-slate-50'
+                  }`}
+                >
+                  {TYPE_CONFIG[t].label}
+                </button>
+              ))}
+            </div>
+            <div className="flex rounded-lg overflow-hidden border border-slate-200">
+              {(['debt', 'stock'] as TxType[]).map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => { setType(t); setCategory('') }}
+                  className={`flex-1 py-2 text-sm font-medium transition-colors ${
+                    type === t ? TYPE_CONFIG[t].activeClass : 'text-slate-600 hover:bg-slate-50'
+                  }`}
+                >
+                  {TYPE_CONFIG[t].label}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="space-y-1">
@@ -111,7 +136,7 @@ export default function AddTransactionDialog() {
                 <SelectValue placeholder="Select category" />
               </SelectTrigger>
               <SelectContent>
-                {categories.map((c: string) => (
+                {categoryMap[type].map((c: string) => (
                   <SelectItem key={c} value={c}>{c}</SelectItem>
                 ))}
               </SelectContent>

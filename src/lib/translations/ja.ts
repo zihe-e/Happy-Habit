@@ -1,0 +1,80 @@
+const ja = {
+  // Navigation
+  nav_calendar: 'カレンダー',
+  nav_health: '健康',
+  nav_habits: '習慣',
+  nav_budget: '予算',
+  nav_my: 'マイ',
+
+  // My Page
+  my_title: 'マイ',
+  my_subtitle: 'アカウント・設定',
+  sign_out: 'サインアウト',
+  language_currency_section: '言語・通貨',
+  language_label: '言語',
+  display_currency_label: '表示通貨',
+  base_currency_label: '基準通貨',
+  base_currency_hint: '金額を入力した通貨',
+  exchange_rate_toggle: '為替レート適用',
+  exchange_rate_hint: '保存された金額を表示通貨に換算',
+  rates_updated: 'レート更新済み',
+  updating_rates: 'レート更新中...',
+  save: '保存',
+  cancel: 'キャンセル',
+
+  // Budget Page
+  budget_title: '予算',
+  income: '収入',
+  expenses: '支出',
+  balance: '残高',
+  monthly_limit: '月間上限',
+  all_transactions: 'すべての取引',
+  no_transactions: '取引がありません',
+  no_transactions_hint: '最初の取引を追加してみましょう！',
+  loading: '読み込み中...',
+  spending_by_category: 'カテゴリ別支出',
+  income_by_category: 'カテゴリ別収入',
+  deposits_by_category: 'カテゴリ別預金',
+  debt_by_category: 'カテゴリ別負債',
+  investments_by_category: 'カテゴリ別投資',
+  type_expense: '支出',
+  type_income: '収入',
+  type_deposit: '預金',
+  type_debt: '負債',
+  type_stock: '投資',
+  no_type_data: '今月の{0}データがありません',
+  no_type_selected: '上のタイプを選択してください',
+  no_data_this_month: '今月の選択したタイプのデータがありません',
+
+  // Health Page
+  health_title: '健康',
+  health_meal_btn: '食事',
+  health_workout_btn: '運動',
+  health_weight_btn: '体重',
+
+  // Habits Page
+  habits_no_habits: '習慣がまだありません',
+  habits_no_habits_hint: '最初の習慣を追加して記録を始めましょう！',
+  habits_daily_habits: 'デイリー習慣',
+  habits_today_completion: '今日の達成率',
+  habits_monthly_progress: '月間進捗',
+  habits_completed_of: '{0}件中完了',
+  habits_goal: '目標',
+  habits_progress: '進捗',
+  habits_habit_progress: '習慣進捗',
+  habits_top5: 'トップ5習慣',
+  habits_weekly_breakdown: '週別内訳',
+  habits_weekly_progress: '週間進捗',
+  habits_overall: '全体',
+  habits_completion_rate: '— 週別達成率',
+
+  // Calendar Page
+  calendar_no_date: '日付を選択して詳細を確認',
+  calendar_todos: 'タスク',
+  calendar_events: 'イベント',
+  calendar_expenses: '支出',
+  calendar_no_events: 'イベントなし',
+  calendar_no_todos: 'タスクなし',
+} as const
+
+export default ja

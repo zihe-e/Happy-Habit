@@ -77,7 +77,6 @@ export default function AddTodoForm() {
         />
       </div>
 
-      {/* More options toggle */}
       <button
         type="button"
         onClick={() => setExpanded((v) => !v)}

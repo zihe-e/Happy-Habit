@@ -20,6 +20,7 @@ interface Props {
   onDelete: (id: string) => void
   onToggleComplete: (id: string, completed: boolean) => void
   onRefresh: () => void
+  onShowTodo: () => void
 }
 
 const PRIORITY_BADGE: Record<string, string> = {
@@ -37,6 +38,7 @@ export default function SchedulingModule({
   onDelete,
   onToggleComplete,
   onRefresh,
+  onShowTodo,
 }: Props) {
   const [searchQuery, setSearchQuery] = useState('')
   const [showSelectedDate, setShowSelectedDate] = useState(false)
@@ -71,7 +73,12 @@ export default function SchedulingModule({
     <div className="bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col h-full">
       {/* Header */}
       <div className="p-4 border-b border-slate-100">
-        <h2 className="text-base font-semibold text-slate-800 mb-3">Scheduling Module</h2>
+        <div className="flex items-center justify-between mb-3">
+          <h2 className="text-base font-semibold text-slate-800">Scheduling Module</h2>
+          <Button variant="ghost" size="sm" onClick={onShowTodo} className="h-7 w-7 p-0 rounded-full">
+            <Plus size={16} />
+          </Button>
+        </div>
 
         {/* Search + toggle */}
         <div className="flex gap-2 mb-3">

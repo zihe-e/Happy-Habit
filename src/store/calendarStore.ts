@@ -8,7 +8,7 @@ interface CalendarState {
   fetchEvents: (userId: string) => Promise<void>
   addEvent: (
     userId: string,
-    data: { title: string; date: string; time?: string; color?: string }
+    data: { title: string; date: string; time?: string; color?: string; memo?: string }
   ) => Promise<void>
   deleteEvent: (id: string) => Promise<void>
   subscribeRealtime: (userId: string) => () => void
@@ -37,6 +37,7 @@ export const useCalendarStore = create<CalendarState>((set, get) => ({
         date: eventData.date,
         time: eventData.time ?? null,
         color: eventData.color ?? '#2563eb',
+        memo: eventData.memo ?? null,
       })
       .select()
       .single()

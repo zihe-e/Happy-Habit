@@ -1,0 +1,80 @@
+const en = {
+  // Navigation
+  nav_calendar: 'Calendar',
+  nav_health: 'Health',
+  nav_habits: 'Habits',
+  nav_budget: 'Budget',
+  nav_my: 'My',
+
+  // My Page
+  my_title: 'My',
+  my_subtitle: 'Account & settings',
+  sign_out: 'Sign out',
+  language_currency_section: 'Language & Currency',
+  language_label: 'Language',
+  display_currency_label: 'Display Currency',
+  base_currency_label: 'Base Currency',
+  base_currency_hint: 'Currency your amounts are entered in',
+  exchange_rate_toggle: 'Apply exchange rate',
+  exchange_rate_hint: 'Convert stored amounts to display currency',
+  rates_updated: 'Rates updated',
+  updating_rates: 'Updating rates...',
+  save: 'Save',
+  cancel: 'Cancel',
+
+  // Budget Page
+  budget_title: 'Budget',
+  income: 'Income',
+  expenses: 'Expenses',
+  balance: 'Balance',
+  monthly_limit: 'Monthly limit',
+  all_transactions: 'All Transactions',
+  no_transactions: 'No transactions yet',
+  no_transactions_hint: 'Add your first transaction above!',
+  loading: 'Loading...',
+  spending_by_category: 'Spending by Category',
+  income_by_category: 'Income by Category',
+  deposits_by_category: 'Deposits by Category',
+  debt_by_category: 'Debt by Category',
+  investments_by_category: 'Investments by Category',
+  type_expense: 'Expense',
+  type_income: 'Income',
+  type_deposit: 'Deposit',
+  type_debt: 'Debt',
+  type_stock: 'Stock',
+  no_type_data: 'No {0} data this month',
+  no_type_selected: 'Select a type above to see chart',
+  no_data_this_month: 'No data for selected types this month',
+
+  // Health Page
+  health_title: 'Health',
+  health_meal_btn: 'Meal',
+  health_workout_btn: 'Workout',
+  health_weight_btn: 'Weight',
+
+  // Habits Page
+  habits_no_habits: 'No habits yet',
+  habits_no_habits_hint: 'Add your first habit to start tracking!',
+  habits_daily_habits: 'Daily Habits',
+  habits_today_completion: "today's completion",
+  habits_monthly_progress: 'Monthly Progress',
+  habits_completed_of: 'completed of {0} possible',
+  habits_goal: 'Goal',
+  habits_progress: 'Progress',
+  habits_habit_progress: 'Habit Progress',
+  habits_top5: 'Top 5 Daily Habits',
+  habits_weekly_breakdown: 'Weekly Breakdown',
+  habits_weekly_progress: 'Weekly Progress',
+  habits_overall: 'Overall',
+  habits_completion_rate: '— completion rate per week',
+
+  // Calendar Page
+  calendar_no_date: 'Select a date to see details',
+  calendar_todos: 'Tasks',
+  calendar_events: 'Events',
+  calendar_expenses: 'Expenses',
+  calendar_no_events: 'No events',
+  calendar_no_todos: 'No tasks',
+} as const
+
+export default en

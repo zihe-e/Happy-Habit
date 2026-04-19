@@ -9,17 +9,18 @@ interface ChartEntry {
 interface Props {
   data: ChartEntry[]
   currencySymbol: string
+  title?: string
 }
 
 const formatAmount = (symbol: string, n: number) =>
   `${symbol}${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 
-export default function ExpenseDonutChart({ data, currencySymbol }: Props) {
+export default function ExpenseDonutChart({ data, currencySymbol, title = 'Spending by Category' }: Props) {
   const total = data.reduce((sum, d) => sum + d.value, 0)
 
   return (
     <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-4 space-y-4">
-      <h2 className="text-sm font-semibold text-slate-700">Spending by Category</h2>
+      <h2 className="text-sm font-semibold text-slate-700">{title}</h2>
 
       <div className="relative w-full" style={{ height: 220 }}>
         <ResponsiveContainer width="100%" height="100%">

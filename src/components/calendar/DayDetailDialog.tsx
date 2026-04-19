@@ -7,7 +7,6 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { useCalendarStore } from '@/store/calendarStore'
-import { useTodoStore } from '@/store/todoStore'
 import AddEventDialog from './AddEventDialog'
 
 interface Props {
@@ -18,12 +17,9 @@ interface Props {
 export default function DayDetailDialog({ date, onClose }: Props) {
   const events = useCalendarStore((s) => s.events)
   const deleteEvent = useCalendarStore((s) => s.deleteEvent)
-  const todos = useTodoStore((s) => s.todos)
-
   if (!date) return null
 
   const dayEvents = events.filter((e) => e.date === date)
-  const dayTodos = todos.filter((t) => t.due_date === date)
 
   const formatDate = (d: string) =>
     new Date(d + 'T00:00:00').toLocaleDateString('en-US', {
@@ -80,33 +76,6 @@ export default function DayDetailDialog({ date, onClose }: Props) {
             )}
           </div>
 
-          {/* Todos due this day */}
-          {dayTodos.length > 0 && (
-            <div>
-              <h3 className="text-sm font-semibold text-slate-700 mb-2">Tasks Due</h3>
-              <div className="space-y-2">
-                {dayTodos.map((todo) => (
-                  <div
-                    key={todo.id}
-                    className="flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 bg-white"
-                  >
-                    <div
-                      className={`h-2.5 w-2.5 rounded-full flex-shrink-0 ${
-                        todo.completed ? 'bg-green-500' : 'bg-blue-400'
-                      }`}
-                    />
-                    <span
-                      className={`text-sm flex-1 ${
-                        todo.completed ? 'line-through text-slate-400' : 'text-slate-800'
-                      }`}
-                    >
-                      {todo.title}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
       </DialogContent>
     </Dialog>

@@ -12,10 +12,7 @@ import {
 } from '@/components/ui/dialog'
 import { useCalendarStore } from '@/store/calendarStore'
 import { useAuthStore } from '@/store/authStore'
-
-const COLOR_OPTIONS = [
-  '#2563eb', '#16a34a', '#dc2626', '#9333ea', '#ea580c', '#0891b2',
-]
+import { useCalendarSettingsStore } from '@/store/calendarSettingsStore'
 
 interface Props {
   defaultDate?: string
@@ -26,25 +23,35 @@ export default function AddEventDialog({ defaultDate }: Props) {
   const [title, setTitle] = useState('')
   const [date, setDate] = useState(defaultDate ?? new Date().toISOString().split('T')[0])
   const [time, setTime] = useState('')
-  const [color, setColor] = useState('#2563eb')
+  const [color, setColor] = useState('')
+  const [memo, setMemo] = useState('')
   const [loading, setLoading] = useState(false)
   const addEvent = useCalendarStore((s) => s.addEvent)
   const user = useAuthStore((s) => s.user)
+  const eventCategories = useCalendarSettingsStore((s) => s.settings.eventCategories)
+
+  const selectedColor = color || eventCategories[0]?.color || '#2563eb'
+
+  const handleOpen = (isOpen: boolean) => {
+    if (isOpen) { setColor(''); setMemo('') }
+    setOpen(isOpen)
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!user || !title.trim()) return
     setLoading(true)
-    await addEvent(user.id, { title: title.trim(), date, time: time || undefined, color })
+    await addEvent(user.id, { title: title.trim(), date, time: time || undefined, color: selectedColor, memo: memo.trim() || undefined })
     setTitle('')
     setTime('')
-    setColor('#2563eb')
+    setColor('')
+    setMemo('')
     setLoading(false)
     setOpen(false)
   }
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={handleOpen}>
       <DialogTrigger asChild>
         <Button size="sm" className="gap-1">
           <Plus size={16} />
@@ -87,19 +94,38 @@ export default function AddEventDialog({ defaultDate }: Props) {
               />
             </div>
           </div>
+          <div className="space-y-1">
+            <Label htmlFor="event-memo">Memo</Label>
+            <textarea
+              id="event-memo"
+              placeholder="Add a note…"
+              value={memo}
+              onChange={(e) => setMemo(e.target.value)}
+              rows={3}
+              className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring resize-none"
+            />
+          </div>
           <div className="space-y-2">
-            <Label>Color</Label>
-            <div className="flex gap-2">
-              {COLOR_OPTIONS.map((c) => (
+            <Label>Category</Label>
+            <div className="flex flex-wrap gap-2">
+              {eventCategories.map((cat) => (
                 <button
-                  key={c}
+                  key={cat.name}
                   type="button"
-                  onClick={() => setColor(c)}
-                  className={`h-7 w-7 rounded-full transition-transform ${
-                    color === c ? 'ring-2 ring-offset-2 ring-slate-400 scale-110' : ''
+                  onClick={() => setColor(cat.color)}
+                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border transition-all ${
+                    selectedColor === cat.color
+                      ? 'border-transparent text-white'
+                      : 'border-slate-200 text-slate-600 hover:border-slate-300'
                   }`}
-                  style={{ backgroundColor: c }}
-                />
+                  style={selectedColor === cat.color ? { backgroundColor: cat.color } : {}}
+                >
+                  <span
+                    className="h-2 w-2 rounded-full shrink-0"
+                    style={{ backgroundColor: cat.color }}
+                  />
+                  {cat.name}
+                </button>
               ))}
             </div>
           </div>

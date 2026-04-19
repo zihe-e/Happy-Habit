@@ -10,6 +10,7 @@ interface HabitState {
   fetchHabits: (userId: string) => Promise<void>
   fetchLogs: (userId: string, fromDate: string, toDate: string) => Promise<void>
   addHabit: (userId: string, name: string, color: string, goal: number) => Promise<void>
+  updateHabit: (id: string, name: string, color: string, goal: number) => Promise<void>
   deleteHabit: (id: string) => Promise<void>
   toggleLog: (habitId: string, userId: string, date: string, completed: boolean) => Promise<void>
   subscribeRealtime: (userId: string) => () => void
@@ -51,6 +52,19 @@ export const useHabitStore = create<HabitState>((set, get) => ({
     if (error) throw new Error(error.message)
     if (data) {
       set((state) => ({ habits: [...state.habits, data] }))
+    }
+  },
+
+  updateHabit: async (id, name, color, goal) => {
+    const { data, error } = await supabase
+      .from('habits')
+      .update({ name, color, goal })
+      .eq('id', id)
+      .select()
+      .single()
+    if (error) throw new Error(error.message)
+    if (data) {
+      set((state) => ({ habits: state.habits.map((h) => (h.id === id ? data : h)) }))
     }
   },
 

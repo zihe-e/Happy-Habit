@@ -5,19 +5,23 @@ import { useCalendarStore } from '@/store/calendarStore'
 import { useTodoStore } from '@/store/todoStore'
 import { useBudgetStore } from '@/store/budgetStore'
 import { useAuthStore } from '@/store/authStore'
+import { useCalendarSettingsStore } from '@/store/calendarSettingsStore'
 import AddEventDialog from '@/components/calendar/AddEventDialog'
+import CalendarSettingsDialog from '@/components/calendar/CalendarSettingsDialog'
 import SchedulingModule from '@/components/calendar/SchedulingModule'
 import AddTodoDialog from '@/components/todo/AddTodoDialog'
 import EditTodoDialog from '@/components/todo/EditTodoDialog'
 import type { Todo } from '@/lib/database.types'
-
-const DAY_HEADERS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+import { useLocale, useT } from '@/lib/translations/index'
 
 export default function CalendarPage() {
+  const locale = useLocale()
+  const t = useT()
   const user = useAuthStore((s) => s.user)
   const { events, fetchEvents, subscribeRealtime: subCalendar, deleteEvent } = useCalendarStore()
   const { todos, fetchTodos, subscribeRealtime: subTodos, deleteTodo, toggleTodo } = useTodoStore()
   const { transactions, fetchTransactions, subscribeRealtime: subBudget } = useBudgetStore()
+  const fetchCalendarSettings = useCalendarSettingsStore((s) => s.fetchSettings)
 
   const [selectedDate, setSelectedDate] = useState<string | null>(null)
   const [addDialogOpen, setAddDialogOpen] = useState(false)
@@ -33,11 +37,12 @@ export default function CalendarPage() {
     fetchEvents(user.id)
     fetchTodos(user.id)
     fetchTransactions(user.id)
+    fetchCalendarSettings(user.id)
     const u1 = subCalendar(user.id)
     const u2 = subTodos(user.id)
     const u3 = subBudget(user.id)
     return () => { u1(); u2(); u3() }
-  }, [user, fetchEvents, fetchTodos, fetchTransactions, subCalendar, subTodos, subBudget])
+  }, [user, fetchEvents, fetchTodos, fetchTransactions, fetchCalendarSettings, subCalendar, subTodos, subBudget])
 
   const prevMonth = () => {
     if (viewMonth === 0) { setViewMonth(11); setViewYear((y) => y - 1) }
@@ -49,7 +54,11 @@ export default function CalendarPage() {
     else setViewMonth((m) => m + 1)
   }
 
-  const monthLabel = new Date(viewYear, viewMonth).toLocaleDateString('en-US', {
+  const DAY_HEADERS = Array.from({ length: 7 }, (_, i) =>
+    new Intl.DateTimeFormat(locale, { weekday: 'short' }).format(new Date(2024, 0, 7 + i))
+  )
+
+  const monthLabel = new Date(viewYear, viewMonth).toLocaleDateString(locale, {
     month: 'long', year: 'numeric',
   })
 
@@ -69,7 +78,6 @@ export default function CalendarPage() {
       .filter((tx) => tx.type === 'expense' && tx.date === dateStr)
       .reduce((s, tx) => s + tx.amount, 0)
 
-  // Selected day derived values
   const selectedDayTodos = selectedDate ? getTodosForDay(selectedDate) : []
   const selectedDayCompleted = selectedDayTodos.filter((t) => t.completed).length
   const selectedDayPlannedCost = selectedDayTodos.reduce((s, t) => s + (t.cost ?? 0), 0)
@@ -77,11 +85,10 @@ export default function CalendarPage() {
   const selectedDayEvents = selectedDate ? getEventsForDay(selectedDate) : []
 
   const formatDateLabel = (dateStr: string) =>
-    new Date(dateStr + 'T00:00:00').toLocaleDateString('en-US', {
+    new Date(dateStr + 'T00:00:00').toLocaleDateString(locale, {
       weekday: 'long', month: 'long', day: 'numeric', year: 'numeric',
     })
 
-  // Today's quick view
   const todayTodos = getTodosForDay(todayStr)
 
   const PRIORITY_BADGE: Record<string, string> = {
@@ -98,10 +105,13 @@ export default function CalendarPage() {
           {/* Header */}
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-bold text-slate-900">Calendar</h1>
-              <p className="text-sm text-slate-500">{events.length} events</p>
+              <h1 className="text-2xl font-bold text-slate-900">{t('nav_calendar')}</h1>
+              <p className="text-sm text-slate-500">{events.length} {t('calendar_events').toLowerCase()}</p>
             </div>
-            <AddEventDialog />
+            <div className="flex gap-2">
+              <CalendarSettingsDialog />
+              <AddEventDialog />
+            </div>
           </div>
 
           {/* Calendar grid */}
@@ -213,7 +223,6 @@ export default function CalendarPage() {
                 </div>
               </div>
 
-              {/* Events for selected day */}
               {selectedDayEvents.length > 0 && (
                 <div>
                   <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide mb-1.5">Events</p>
@@ -252,7 +261,7 @@ export default function CalendarPage() {
             <h3 className="text-sm font-semibold text-slate-700 mb-2">
               Today's Quick View
               <span className="ml-2 text-xs font-normal text-slate-400">
-                {new Date(todayStr + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}
+                {new Date(todayStr + 'T00:00:00').toLocaleDateString(locale, { month: 'long', day: 'numeric' })}
               </span>
             </h3>
             {todayTodos.length === 0 ? (
@@ -288,6 +297,7 @@ export default function CalendarPage() {
             onDelete={(id) => deleteTodo(id)}
             onToggleComplete={(id, completed) => toggleTodo(id, completed)}
             onRefresh={() => user && fetchTodos(user.id)}
+            onShowTodo={() => {}}
           />
         </div>
       </div>

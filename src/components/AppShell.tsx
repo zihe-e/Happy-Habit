@@ -1,18 +1,21 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
-import { Calendar, CheckSquare, DollarSign, Star, LogOut } from 'lucide-react'
+import { Calendar, Heart, DollarSign, Star, LogOut, User } from 'lucide-react'
 import { useAuthStore } from '@/store/authStore'
 import { Button } from '@/components/ui/button'
-
-const navItems = [
-  { to: '/', label: 'Calendar', icon: Calendar, exact: true },
-  { to: '/todo', label: 'To-Do', icon: CheckSquare, exact: false },
-  { to: '/habits', label: 'Habits', icon: Star, exact: false },
-  { to: '/budget', label: 'Budget', icon: DollarSign, exact: false },
-]
+import { useT } from '@/lib/translations/index'
 
 export default function AppShell() {
   const signOut = useAuthStore((s) => s.signOut)
   const navigate = useNavigate()
+  const t = useT()
+
+  const navItems = [
+    { to: '/',       label: t('nav_calendar'), icon: Calendar,    exact: true },
+    { to: '/health', label: t('nav_health'),   icon: Heart,       exact: false },
+    { to: '/habits', label: t('nav_habits'),   icon: Star,        exact: false },
+    { to: '/budget', label: t('nav_budget'),   icon: DollarSign,  exact: false },
+    { to: '/my',     label: t('nav_my'),       icon: User,        exact: false },
+  ]
 
   const handleSignOut = async () => {
     await signOut()
@@ -53,7 +56,7 @@ export default function AppShell() {
             onClick={handleSignOut}
           >
             <LogOut size={16} />
-            Sign out
+            {t('sign_out')}
           </Button>
         </div>
       </aside>
