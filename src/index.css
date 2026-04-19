@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+.dot-grid {
+  background-color: #ffffff;
+  background-image: radial-gradient(circle, #bfdbfe 1px, transparent 1px);
+  background-size: 24px 24px;
+}
