@@ -25,50 +25,6 @@ function dowMon(jsDay: number) {
   return (jsDay + 6) % 7
 }
 
-function MiniLineChart({ data }: { data: number[] }) {
-  if (data.length < 2) {
-    return (
-      <div className="h-20 flex items-center justify-center text-xs text-slate-300">
-        No data yet
-      </div>
-    )
-  }
-  const max = Math.max(...data, 1)
-  const W = 300
-  const H = 70
-  const pts = data.map((v, i) => ({
-    x: (i / (data.length - 1)) * W,
-    y: H - (v / max) * H * 0.85 - H * 0.05,
-  }))
-
-  let linePath = ''
-  let areaPath = ''
-  pts.forEach((p, i) => {
-    if (i === 0) {
-      linePath = `M ${p.x} ${p.y}`
-      areaPath = `M ${p.x} ${p.y}`
-    } else {
-      const prev = pts[i - 1]
-      const cpx = (prev.x + p.x) / 2
-      linePath += ` C ${cpx} ${prev.y} ${cpx} ${p.y} ${p.x} ${p.y}`
-      areaPath += ` C ${cpx} ${prev.y} ${cpx} ${p.y} ${p.x} ${p.y}`
-    }
-  })
-  areaPath += ` L ${W} ${H} L 0 ${H} Z`
-
-  return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="w-full" preserveAspectRatio="none" style={{ height: 80 }}>
-      <defs>
-        <linearGradient id="line-grad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#93c5fd" stopOpacity="0.45" />
-          <stop offset="100%" stopColor="#93c5fd" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <path d={areaPath} fill="url(#line-grad)" />
-      <path d={linePath} fill="none" stroke="#60a5fa" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
-    </svg>
-  )
-}
 
 export default function HabitsPage() {
   const now = new Date()
@@ -184,6 +140,24 @@ export default function HabitsPage() {
     [days, lastVisibleDay, logs, selYear, selMonth]
   )
 
+  const graphData = useMemo(() => {
+    const H = 52, pad = 6, usableH = H - pad * 2
+    const max = Math.max(...dailyCompletions, 1)
+    const pts = dailyCompletions.map((v, i) => ({
+      x: i * 28 + 14,
+      y: pad + usableH - (v / max) * usableH,
+    }))
+    let path = ''
+    pts.forEach((p, i) => {
+      if (i === 0) { path = `M ${p.x} ${p.y}` }
+      else {
+        const cx = (pts[i - 1].x + p.x) / 2
+        path += ` C ${cx} ${pts[i - 1].y} ${cx} ${p.y} ${p.x} ${p.y}`
+      }
+    })
+    return { pts, path, H }
+  }, [dailyCompletions])
+
   const totalCompleted = logs.length
   const totalPossible = habits.length * daysInMonth
   const monthPercent = totalPossible > 0 ? Math.round((totalCompleted / totalPossible) * 100) : 0
@@ -254,7 +228,7 @@ export default function HabitsPage() {
       ) : (
         <>
           {/* Stats row */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Today donut */}
             <div className="bg-white rounded-xl border border-slate-200 p-5 flex flex-col items-center gap-2">
               <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-widest">
@@ -264,14 +238,6 @@ export default function HabitsPage() {
                 <span className="text-xl font-bold text-slate-800">{todayPercent}%</span>
               </ProgressRing>
               <span className="text-xs text-slate-400">today's completion</span>
-            </div>
-
-            {/* Line chart */}
-            <div className="bg-white rounded-xl border border-slate-200 p-5">
-              <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-widest block mb-3">
-                Progress Over Time
-              </span>
-              <MiniLineChart data={dailyCompletions} />
             </div>
 
             {/* Monthly stats */}
@@ -403,6 +369,33 @@ export default function HabitsPage() {
                     )
                   })}
                 </tbody>
+                <tfoot>
+                  <tr>
+                    <td
+                      className="sticky left-0 px-4 py-1 text-[10px] font-semibold text-slate-400 uppercase tracking-widest bg-white border-t border-slate-100"
+                    >
+                      Progress
+                    </td>
+                    <td className="border-t border-slate-100" />
+                    <td colSpan={daysInMonth} className="p-0 border-t border-slate-100">
+                      <svg width={daysInMonth * 28} height={graphData.H} style={{ display: 'block' }}>
+                        {graphData.pts.length >= 2 && (
+                          <path
+                            d={graphData.path}
+                            fill="none"
+                            stroke="#60a5fa"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        )}
+                        {graphData.pts.map((p, i) => (
+                          <circle key={i} cx={p.x} cy={p.y} r={2.5} fill="#60a5fa" />
+                        ))}
+                      </svg>
+                    </td>
+                  </tr>
+                </tfoot>
               </table>
             </div>
           </div>
