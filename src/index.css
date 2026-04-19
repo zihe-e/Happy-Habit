@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
 .dot-grid {
   background-color: #ffffff;
   background-image: radial-gradient(circle, #bfdbfe 1px, transparent 1px);

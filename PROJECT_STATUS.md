@@ -52,7 +52,7 @@ Sprint goal: Deploy to Vercel, apply migrations in Supabase dashboard.
 
 - Apply SQL migration in Supabase dashboard (supabase/migrations/001_initial_schema.sql)
 - Deploy to Vercel (set VITE_SUPABASE_URL + VITE_SUPABASE_ANON_KEY env vars)
-- Add PWA icons at public/icons/icon-192x192.png and public/icons/icon-512x512.png
+- Add PWA icons at public/icons/appicon.png
 
 ---
 

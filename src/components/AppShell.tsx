@@ -59,14 +59,14 @@ export default function AppShell() {
       </aside>
 
       {/* Main content */}
-      <main className="flex-1 md:ml-56 pb-20 md:pb-0">
-        <div className="dot-grid min-h-screen">
+      <main className="flex-1 md:ml-56 pb-20 md:pb-0 overflow-x-hidden">
+        <div className="dot-grid min-h-screen w-full overflow-x-hidden">
           <Outlet />
         </div>
       </main>
 
       {/* Mobile bottom tab bar */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-10">
+      <nav className="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-50">
         <div className="flex">
           {navItems.map(({ to, label, icon: Icon, exact }) => (
             <NavLink

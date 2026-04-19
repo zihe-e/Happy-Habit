@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Trash2 } from 'lucide-react'
 import { useHabitStore } from '@/store/habitStore'
 import { useAuthStore } from '@/store/authStore'
@@ -73,6 +73,8 @@ function MiniLineChart({ data }: { data: number[] }) {
 export default function HabitsPage() {
   const now = new Date()
   const todayStr = now.toISOString().split('T')[0]
+  const nowYear = now.getFullYear()
+  const nowMonth = now.getMonth()
 
   const [selYear, setSelYear] = useState(now.getFullYear())
   const [selMonth, setSelMonth] = useState(now.getMonth())
@@ -139,6 +141,25 @@ export default function HabitsPage() {
     return groups
   }, [selYear, selMonth, daysInMonth])
 
+  const tableScrollRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const el = tableScrollRef.current
+    if (!el) return
+    if (selYear !== nowYear || selMonth !== nowMonth) {
+      el.scrollLeft = 0
+      return
+    }
+    const weekIdx = weekGroups.findIndex((wg) =>
+      wg.slots.some((s) => s.dateStr === todayStr)
+    )
+    const idx = weekIdx === -1 ? weekGroups.length - 1 : weekIdx
+    const slotsBeforeWeek = weekGroups
+      .slice(0, idx)
+      .reduce((acc, wg) => acc + wg.count, 0)
+    el.scrollLeft = slotsBeforeWeek * 28 + 40
+  }, [selYear, selMonth, weekGroups])
+
   const habitStats = useMemo(() =>
     habits.map((h) => {
       const completed = logs.filter((l) => l.habit_id === h.id).length
@@ -198,7 +219,7 @@ export default function HabitsPage() {
   }
 
   return (
-    <div className="max-w-screen-xl mx-auto p-4 space-y-5">
+    <div className="max-w-screen-xl mx-auto p-4 space-y-5 overflow-x-hidden">
 
       {/* Header */}
       <div className="flex items-center justify-between">
@@ -276,8 +297,8 @@ export default function HabitsPage() {
 
           {/* Monthly grid — week-grouped with M/T/W/T/F/S/S headers */}
           <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="border-collapse text-xs w-full">
+            <div className="overflow-x-auto w-full" ref={tableScrollRef}>
+              <table className="border-collapse text-xs" style={{ minWidth: 'max-content' }}>
                 <thead>
                   {/* Row 1: habit name | goal | WEEK 1 … WEEK N */}
                   <tr style={{ backgroundColor: '#dbeafe' }}>

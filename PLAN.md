@@ -143,13 +143,8 @@ export default defineConfig({
         start_url: '/',
         icons: [
           {
-            src: '/icons/icon-192x192.png',
-            sizes: '192x192',
-            type: 'image/png'
-          },
-          {
-            src: '/icons/icon-512x512.png',
-            sizes: '512x512',
+            src: '/icons/appicon.png',
+            sizes: '900x900',
             type: 'image/png'
           }
         ]
