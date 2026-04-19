@@ -19,11 +19,10 @@ import {
 } from '@/components/ui/select'
 import { useBudgetStore } from '@/store/budgetStore'
 import { useAuthStore } from '@/store/authStore'
-
-const EXPENSE_CATEGORIES = ['Food', 'Transport', 'Shopping', 'Bills', 'Health', 'Entertainment', 'Other']
-const INCOME_CATEGORIES = ['Salary', 'Freelance', 'Gift', 'Investment', 'Other']
+import { useBudgetSettingsStore } from '@/store/budgetSettingsStore'
 
 export default function AddTransactionDialog() {
+  const { settings } = useBudgetSettingsStore()
   const [open, setOpen] = useState(false)
   const [type, setType] = useState<'income' | 'expense'>('expense')
   const [amount, setAmount] = useState('')
@@ -34,7 +33,9 @@ export default function AddTransactionDialog() {
   const addTransaction = useBudgetStore((s) => s.addTransaction)
   const user = useAuthStore((s) => s.user)
 
-  const categories = type === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES
+  const categories = type === 'income'
+    ? settings.incomeCategories.map((c) => c.name)
+    : settings.expenseCategories.map((c) => c.name)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -110,7 +111,7 @@ export default function AddTransactionDialog() {
                 <SelectValue placeholder="Select category" />
               </SelectTrigger>
               <SelectContent>
-                {categories.map((c) => (
+                {categories.map((c: string) => (
                   <SelectItem key={c} value={c}>{c}</SelectItem>
                 ))}
               </SelectContent>

@@ -142,6 +142,39 @@ export interface Database {
         }
         Relationships: []
       }
+      budget_settings: {
+        Row: {
+          id: string
+          user_id: string
+          expense_categories: Array<{ name: string; color: string }>
+          income_categories: Array<{ name: string; color: string }>
+          monthly_limit: number | null
+          currency_symbol: string
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          expense_categories?: Array<{ name: string; color: string }>
+          income_categories?: Array<{ name: string; color: string }>
+          monthly_limit?: number | null
+          currency_symbol?: string
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          expense_categories?: Array<{ name: string; color: string }>
+          income_categories?: Array<{ name: string; color: string }>
+          monthly_limit?: number | null
+          currency_symbol?: string
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       calendar_events: {
         Row: {
           id: string
@@ -185,3 +218,5 @@ export type Habit = Database['public']['Tables']['habits']['Row']
 export type HabitLog = Database['public']['Tables']['habit_logs']['Row']
 export type BudgetTransaction = Database['public']['Tables']['budget_transactions']['Row']
 export type CalendarEvent = Database['public']['Tables']['calendar_events']['Row']
+export type CategorySetting = { name: string; color: string }
+export type BudgetSettingsRow = Database['public']['Tables']['budget_settings']['Row']
