@@ -2,9 +2,10 @@ import en from './en'
 import ko from './ko'
 import ja from './ja'
 import zh from './zh'
+import es from './es'
 import { useAppSettingsStore } from '@/store/appSettingsStore'
 
-export type SupportedLanguage = 'en-US' | 'ko-KR' | 'ja-JP' | 'zh-CN'
+export type SupportedLanguage = 'en-US' | 'ko-KR' | 'ja-JP' | 'zh-CN' | 'es-ES'
 export type TranslationKey = keyof typeof en
 
 type TranslationMap = Record<TranslationKey, string>
@@ -13,6 +14,7 @@ const TRANSLATIONS: Record<SupportedLanguage, TranslationMap> = {
   'ko-KR': ko as TranslationMap,
   'ja-JP': ja as TranslationMap,
   'zh-CN': zh as TranslationMap,
+  'es-ES': es as TranslationMap,
 }
 
 export const LANGUAGE_OPTIONS: { value: SupportedLanguage; label: string }[] = [
@@ -20,6 +22,7 @@ export const LANGUAGE_OPTIONS: { value: SupportedLanguage; label: string }[] = [
   { value: 'ko-KR', label: '한국어' },
   { value: 'ja-JP', label: '日本語' },
   { value: 'zh-CN', label: '中文' },
+  { value: 'es-ES', label: 'Español' },
 ]
 
 export function useLocale(): string {

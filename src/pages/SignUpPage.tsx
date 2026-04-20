@@ -39,7 +39,7 @@ export default function SignUpPage() {
   return (
     <div className="dot-grid min-h-screen flex items-center justify-center p-4">
       <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-8 w-full max-w-sm">
-        <h1 className="text-2xl font-bold text-blue-600 mb-2">Happy Habit</h1>
+        <h1 className="text-2xl font-bold text-accent-600 mb-2">Happy Habit</h1>
         <p className="text-slate-500 text-sm mb-6">Create your account</p>
 
         {success ? (
@@ -94,7 +94,7 @@ export default function SignUpPage() {
 
         <p className="text-sm text-center text-slate-500 mt-4">
           Already have an account?{' '}
-          <Link to="/login" className="text-blue-600 hover:underline">
+          <Link to="/login" className="text-accent-600 hover:underline">
             Sign in
           </Link>
         </p>

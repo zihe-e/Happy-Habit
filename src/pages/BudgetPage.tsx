@@ -131,7 +131,7 @@ export default function BudgetPage() {
         </div>
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
           <p className="text-xs text-slate-500 mb-1">{t('balance')}</p>
-          <p className={`text-lg font-bold ${balance >= 0 ? 'text-blue-600' : 'text-red-500'}`}>
+          <p className={`text-lg font-bold ${balance >= 0 ? 'text-accent-600' : 'text-red-500'}`}>
             {formatAmount(balance)}
           </p>
         </div>
@@ -162,7 +162,7 @@ export default function BudgetPage() {
           <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
             <div
               className={`h-full rounded-full transition-all ${
-                limitPct >= 90 ? 'bg-red-500' : limitPct >= 70 ? 'bg-yellow-400' : 'bg-blue-500'
+                limitPct >= 90 ? 'bg-red-500' : limitPct >= 70 ? 'bg-yellow-400' : 'bg-accent-500'
               }`}
               style={{ width: `${limitPct}%` }}
             />

@@ -29,7 +29,8 @@ export default function TodoItem({ todo }: Props) {
         type="checkbox"
         checked={todo.completed}
         onChange={() => toggleTodo(todo.id, !todo.completed)}
-        className="h-4 w-4 rounded border-slate-300 text-blue-600 cursor-pointer accent-blue-600 flex-shrink-0"
+        className="h-4 w-4 rounded border-slate-300 cursor-pointer flex-shrink-0"
+        style={{ accentColor: 'var(--accent-600)' }}
       />
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 flex-wrap">

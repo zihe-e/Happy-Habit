@@ -29,7 +29,7 @@ export default function LoginPage() {
   return (
     <div className="dot-grid min-h-screen flex items-center justify-center p-4">
       <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-8 w-full max-w-sm">
-        <h1 className="text-2xl font-bold text-blue-600 mb-2">Happy Habit</h1>
+        <h1 className="text-2xl font-bold text-accent-600 mb-2">Happy Habit</h1>
         <p className="text-slate-500 text-sm mb-6">Sign in to your account</p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -67,7 +67,7 @@ export default function LoginPage() {
 
         <p className="text-sm text-center text-slate-500 mt-4">
           Don't have an account?{' '}
-          <Link to="/signup" className="text-blue-600 hover:underline">
+          <Link to="/signup" className="text-accent-600 hover:underline">
             Sign up
           </Link>
         </p>

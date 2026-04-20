@@ -5,6 +5,7 @@ import { useBudgetStore } from '@/store/budgetStore'
 import { useAppSettingsStore } from '@/store/appSettingsStore'
 import { CURRENCY_MAP } from '@/lib/currencies'
 import type { BudgetTransaction } from '@/lib/database.types'
+import EditTransactionDialog from './EditTransactionDialog'
 
 interface Props {
   transaction: BudgetTransaction
@@ -48,7 +49,7 @@ export default function TransactionItem({ transaction: tx }: Props) {
   const formatAmount = (amount: number) => formatMoney(amount)
 
   return (
-    <div className="flex items-center gap-3 bg-white rounded-xl border border-slate-200 px-4 py-3 shadow-sm group">
+    <div className="flex items-center gap-3 bg-white rounded-xl border border-slate-200 px-4 py-3 shadow-sm">
       <div className={`h-2 w-2 rounded-full flex-shrink-0 ${TYPE_DOT[tx.type] ?? 'bg-slate-400'}`} />
       <div className="flex-1 min-w-0">
         <p className="text-sm font-medium text-slate-800 truncate">
@@ -63,14 +64,17 @@ export default function TransactionItem({ transaction: tx }: Props) {
       <span className={`text-sm font-semibold flex-shrink-0 ${TYPE_AMOUNT[tx.type] ?? 'text-slate-600'}`}>
         {TYPE_SIGN[tx.type] ?? ''}{formatAmount(tx.amount)}
       </span>
-      <Button
-        variant="ghost"
-        size="icon"
-        className="h-7 w-7 opacity-0 group-hover:opacity-100 transition-opacity text-slate-400 hover:text-red-500"
-        onClick={() => deleteTransaction(tx.id)}
-      >
-        <Trash2 size={14} />
-      </Button>
+      <div className="flex items-center gap-0.5 flex-shrink-0">
+        <EditTransactionDialog transaction={tx} />
+        <Button
+          variant="ghost"
+          size="icon"
+          className="h-7 w-7 text-slate-400 hover:text-red-500"
+          onClick={() => deleteTransaction(tx.id)}
+        >
+          <Trash2 size={14} />
+        </Button>
+      </div>
     </div>
   )
 }

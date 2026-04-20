@@ -5,6 +5,10 @@ const zh = {
   nav_habits: '习惯',
   nav_budget: '预算',
   nav_my: '我的',
+  nav_news: '新闻',
+  nav_stock: '股票',
+  nav_mood: '心情',
+  nav_logs: '记录',
 
   // My Page
   my_title: '我的',
@@ -21,6 +25,8 @@ const zh = {
   updating_rates: '更新汇率中...',
   save: '保存',
   cancel: '取消',
+  appearance_section: '外观',
+  accent_color_label: '主题颜色',
 
   // Budget Page
   budget_title: '预算',
@@ -75,6 +81,76 @@ const zh = {
   calendar_expenses: '支出',
   calendar_no_events: '无日程',
   calendar_no_todos: '无任务',
+
+  // Tab Management
+  tabs_section_title: '标签管理',
+  tabs_section_hint: '选择在导航栏中显示的标签',
+  tabs_drag_hint: '拖动以重新排序',
+
+  // News Page
+  news_title: '新闻',
+  news_refresh: '刷新',
+  news_loading: '加载新闻中...',
+  news_error: '新闻加载失败',
+  news_no_key: '未配置新闻API密钥',
+  news_read_more: '阅读更多',
+  news_cat_general: '综合',
+  news_cat_business: '商业',
+  news_cat_technology: '科技',
+  news_cat_sports: '体育',
+  news_cat_entertainment: '娱乐',
+  news_cat_health: '健康',
+
+  // Stock Page
+  stock_title: '股票',
+  stock_add_placeholder: '添加代码 (如: AAPL)',
+  stock_add_btn: '添加',
+  stock_remove: '删除',
+  stock_loading: '加载中...',
+  stock_error: '获取失败',
+  stock_no_key: '未配置Alpha Vantage API密钥',
+  stock_last_updated: '更新于',
+  stock_rate_limit: '免费版：每日25次请求，数据可能被缓存。',
+  stock_watchlist_empty: '自选股列表为空',
+
+  // Mood Page
+  mood_title: '心情',
+  mood_today: '今天',
+  mood_pick_emoji: '选择今天的表情',
+  mood_add_note: '添加备注（可选）',
+  mood_save: '保存',
+  mood_edit: '编辑',
+  mood_delete: '删除',
+  mood_no_entry: '无记录',
+  mood_dialog_title: '今天感觉怎么样？',
+  mood_note_placeholder: '记录今天的心情...',
+
+  // Logs Page
+  logs_title: '记录',
+  logs_add: '添加记录',
+  logs_empty: '暂无记录',
+  logs_empty_hint: '开始追踪你看过和读过的内容吧！',
+  logs_cat_all: '全部',
+  logs_cat_drama: '剧集',
+  logs_cat_anime: '动漫',
+  logs_cat_comic: '漫画',
+  logs_cat_movie: '电影',
+  logs_cat_book: '书籍',
+  logs_cat_game: '游戏',
+  logs_cat_other: '其他',
+  logs_title_label: '标题',
+  logs_category_label: '分类',
+  logs_period_label: '时间段',
+  logs_start_date: '开始日期',
+  logs_end_date: '结束日期',
+  logs_rating_label: '评分',
+  logs_memo_label: '备注',
+  logs_image_label: '封面图片',
+  logs_image_upload: '上传图片',
+  logs_save: '保存',
+  logs_edit: '编辑',
+  logs_delete: '删除',
+  logs_delete_confirm: '确定删除此记录？',
 } as const
 
 export default zh

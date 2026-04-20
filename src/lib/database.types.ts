@@ -1,3 +1,12 @@
+export interface TabConfig {
+  id: string
+  path: string
+  labelKey: string
+  iconName: string
+  enabled: boolean
+  order: number
+}
+
 export interface Database {
   __InternalSupabase: {
     PostgrestVersion: '12'
@@ -414,6 +423,8 @@ export interface Database {
           currency: string
           base_currency: string
           use_exchange_rate: boolean
+          accent_color: string
+          tab_settings: TabConfig[] | null
           created_at: string
           updated_at: string
         }
@@ -424,6 +435,8 @@ export interface Database {
           currency?: string
           base_currency?: string
           use_exchange_rate?: boolean
+          accent_color?: string
+          tab_settings?: TabConfig[] | null
           created_at?: string
           updated_at?: string
         }
@@ -434,6 +447,77 @@ export interface Database {
           currency?: string
           base_currency?: string
           use_exchange_rate?: boolean
+          accent_color?: string
+          tab_settings?: TabConfig[] | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      mood_logs: {
+        Row: {
+          id: string
+          user_id: string
+          date: string
+          emoji: string
+          note: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          date: string
+          emoji: string
+          note?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          date?: string
+          emoji?: string
+          note?: string | null
+          created_at?: string
+        }
+        Relationships: []
+      }
+      media_logs: {
+        Row: {
+          id: string
+          user_id: string
+          title: string
+          category: string
+          image_url: string | null
+          start_date: string | null
+          end_date: string | null
+          rating: number | null
+          memo: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          title: string
+          category: string
+          image_url?: string | null
+          start_date?: string | null
+          end_date?: string | null
+          rating?: number | null
+          memo?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          title?: string
+          category?: string
+          image_url?: string | null
+          start_date?: string | null
+          end_date?: string | null
+          rating?: number | null
+          memo?: string | null
           created_at?: string
           updated_at?: string
         }
@@ -461,3 +545,5 @@ export type WorkoutLog = Database['public']['Tables']['workout_logs']['Row']
 export type WaterLog = Database['public']['Tables']['water_logs']['Row']
 export type SleepLog = Database['public']['Tables']['sleep_logs']['Row']
 export type AppSettingsRow = Database['public']['Tables']['app_settings']['Row']
+export type MoodLog = Database['public']['Tables']['mood_logs']['Row']
+export type MediaLog = Database['public']['Tables']['media_logs']['Row']

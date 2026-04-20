@@ -5,6 +5,10 @@ const en = {
   nav_habits: 'Habits',
   nav_budget: 'Budget',
   nav_my: 'My',
+  nav_news: 'News',
+  nav_stock: 'Stock',
+  nav_mood: 'Mood',
+  nav_logs: 'Logs',
 
   // My Page
   my_title: 'My',
@@ -21,6 +25,8 @@ const en = {
   updating_rates: 'Updating rates...',
   save: 'Save',
   cancel: 'Cancel',
+  appearance_section: 'Appearance',
+  accent_color_label: 'Accent color',
 
   // Budget Page
   budget_title: 'Budget',
@@ -75,6 +81,76 @@ const en = {
   calendar_expenses: 'Expenses',
   calendar_no_events: 'No events',
   calendar_no_todos: 'No tasks',
+
+  // Tab Management (My Page)
+  tabs_section_title: 'Tabs',
+  tabs_section_hint: 'Choose which tabs appear in the navigation bar',
+  tabs_drag_hint: 'Drag to reorder',
+
+  // News Page
+  news_title: 'News',
+  news_refresh: 'Refresh',
+  news_loading: 'Loading news...',
+  news_error: 'Failed to load news',
+  news_no_key: 'News API key not configured',
+  news_read_more: 'Read more',
+  news_cat_general: 'General',
+  news_cat_business: 'Business',
+  news_cat_technology: 'Technology',
+  news_cat_sports: 'Sports',
+  news_cat_entertainment: 'Entertainment',
+  news_cat_health: 'Health',
+
+  // Stock Page
+  stock_title: 'Stocks',
+  stock_add_placeholder: 'Add symbol (e.g. AAPL)',
+  stock_add_btn: 'Add',
+  stock_remove: 'Remove',
+  stock_loading: 'Loading...',
+  stock_error: 'Failed to fetch',
+  stock_no_key: 'Alpha Vantage API key not configured',
+  stock_last_updated: 'Updated',
+  stock_rate_limit: 'Free tier: 25 requests/day. Data may be cached.',
+  stock_watchlist_empty: 'Your watchlist is empty',
+
+  // Mood Page
+  mood_title: 'Mood',
+  mood_today: 'Today',
+  mood_pick_emoji: 'Pick an emoji for today',
+  mood_add_note: 'Add a note (optional)',
+  mood_save: 'Save',
+  mood_edit: 'Edit',
+  mood_delete: 'Delete',
+  mood_no_entry: 'No entry',
+  mood_dialog_title: 'How are you feeling?',
+  mood_note_placeholder: 'Write about your day...',
+
+  // Logs Page
+  logs_title: 'Logs',
+  logs_add: 'Add Log',
+  logs_empty: 'No logs yet',
+  logs_empty_hint: 'Start tracking what you watch and read!',
+  logs_cat_all: 'All',
+  logs_cat_drama: 'Drama',
+  logs_cat_anime: 'Anime',
+  logs_cat_comic: 'Comic',
+  logs_cat_movie: 'Movie',
+  logs_cat_book: 'Book',
+  logs_cat_game: 'Game',
+  logs_cat_other: 'Other',
+  logs_title_label: 'Title',
+  logs_category_label: 'Category',
+  logs_period_label: 'Period',
+  logs_start_date: 'Start date',
+  logs_end_date: 'End date',
+  logs_rating_label: 'Rating',
+  logs_memo_label: 'Memo',
+  logs_image_label: 'Cover Image',
+  logs_image_upload: 'Upload image',
+  logs_save: 'Save',
+  logs_edit: 'Edit',
+  logs_delete: 'Delete',
+  logs_delete_confirm: 'Delete this log?',
 } as const
 
 export default en

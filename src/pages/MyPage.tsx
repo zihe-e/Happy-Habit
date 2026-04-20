@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react'
 import { useAuthStore } from '@/store/authStore'
 import { useAppSettingsStore } from '@/store/appSettingsStore'
+import { useTabSettingsStore } from '@/store/tabSettingsStore'
+import type { AccentColor } from '@/store/appSettingsStore'
 import { useNavigate } from 'react-router-dom'
-import { User, LogOut, Mail, Globe, RefreshCw } from 'lucide-react'
+import { User, LogOut, Mail, Globe, RefreshCw, Palette, LayoutGrid, GripVertical, Calendar, Heart, Star, DollarSign, Newspaper, TrendingUp, Smile, BookOpen, type LucideIcon } from 'lucide-react'
 import {
   Select,
   SelectContent,
@@ -12,17 +14,82 @@ import {
 } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
 import { Button } from '@/components/ui/button'
-import { LANGUAGE_OPTIONS, useT, type SupportedLanguage } from '@/lib/translations/index'
+import { LANGUAGE_OPTIONS, useT, type SupportedLanguage, type TranslationKey } from '@/lib/translations/index'
 import { CURRENCIES, type CurrencyCode } from '@/lib/currencies'
 import type { AppSettings } from '@/store/appSettingsStore'
+import type { TabConfig } from '@/lib/database.types'
+import {
+  DndContext,
+  closestCenter,
+  PointerSensor,
+  TouchSensor,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+} from '@dnd-kit/core'
+import {
+  SortableContext,
+  useSortable,
+  verticalListSortingStrategy,
+  arrayMove,
+} from '@dnd-kit/sortable'
+import { CSS } from '@dnd-kit/utilities'
+
+const ICON_MAP: Record<string, LucideIcon> = {
+  Calendar, Heart, Star, DollarSign, Newspaper, TrendingUp, Smile, BookOpen,
+}
+
+function SortableTabRow({
+  tab,
+  onToggle,
+  t,
+}: {
+  tab: TabConfig
+  onToggle: (id: string) => void
+  t: (key: TranslationKey) => string
+}) {
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: tab.id })
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+    opacity: isDragging ? 0.5 : 1,
+    zIndex: isDragging ? 10 : undefined,
+  }
+  const Icon = ICON_MAP[tab.iconName] ?? Calendar
+
+  return (
+    <div
+      ref={setNodeRef}
+      style={style}
+      className="flex items-center gap-3 py-3 px-1 border-b border-slate-100 last:border-0"
+    >
+      <button
+        {...attributes}
+        {...listeners}
+        className="text-slate-300 hover:text-slate-500 cursor-grab active:cursor-grabbing touch-none"
+      >
+        <GripVertical size={16} />
+      </button>
+      <Icon size={16} className="text-slate-500 flex-shrink-0" />
+      <span className="flex-1 text-sm font-medium text-slate-700">
+        {t(tab.labelKey as TranslationKey)}
+      </span>
+      <Switch
+        checked={tab.enabled}
+        onCheckedChange={() => onToggle(tab.id)}
+      />
+    </div>
+  )
+}
 
 export default function MyPage() {
   const { user, signOut } = useAuthStore()
   const navigate = useNavigate()
   const t = useT()
 
-  const { settings, saveSettings, fetchExchangeRates, ratesLoading, exchangeRates } =
+  const { settings, saveSettings, setAccentColor, fetchExchangeRates, ratesLoading, exchangeRates } =
     useAppSettingsStore()
+  const { tabs, toggleTab, reorderTabs } = useTabSettingsStore()
 
   const [local, setLocal] = useState<AppSettings>(settings)
   const [saving, setSaving] = useState(false)
@@ -55,8 +122,22 @@ export default function MyPage() {
     navigate('/login')
   }
 
-  const ratesAvailable =
-    settings.useExchangeRate && Object.keys(exchangeRates).length > 0
+  const ratesAvailable = settings.useExchangeRate && Object.keys(exchangeRates).length > 0
+
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
+    useSensor(TouchSensor, { activationConstraint: { delay: 200, tolerance: 5 } })
+  )
+
+  const handleDragEnd = (event: DragEndEvent) => {
+    if (!user) return
+    const { active, over } = event
+    if (!over || active.id === over.id) return
+    const oldIndex = tabs.findIndex((t) => t.id === active.id)
+    const newIndex = tabs.findIndex((t) => t.id === over.id)
+    const reordered = arrayMove(tabs, oldIndex, newIndex)
+    reorderTabs(user.id, reordered)
+  }
 
   return (
     <div className="max-w-2xl mx-auto p-4 space-y-6">
@@ -68,8 +149,8 @@ export default function MyPage() {
       {/* Profile Card */}
       <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-4">
         <div className="flex items-center gap-4">
-          <div className="h-14 w-14 rounded-full bg-blue-100 flex items-center justify-center">
-            <User size={28} className="text-blue-600" />
+          <div className="h-14 w-14 rounded-full bg-accent-100 flex items-center justify-center">
+            <User size={28} className="text-accent-600" />
           </div>
           <div>
             <p className="font-semibold text-slate-800">{user?.user_metadata?.full_name ?? 'User'}</p>
@@ -88,7 +169,6 @@ export default function MyPage() {
           <h2 className="text-sm font-semibold text-slate-700">{t('language_currency_section')}</h2>
         </div>
 
-        {/* Language */}
         <div className="space-y-1.5">
           <label className="text-xs font-medium text-slate-500">{t('language_label')}</label>
           <Select
@@ -108,7 +188,6 @@ export default function MyPage() {
           </Select>
         </div>
 
-        {/* Base Currency */}
         <div className="space-y-1.5">
           <label className="text-xs font-medium text-slate-500">{t('base_currency_label')}</label>
           <p className="text-xs text-slate-400">{t('base_currency_hint')}</p>
@@ -129,7 +208,6 @@ export default function MyPage() {
           </Select>
         </div>
 
-        {/* Display Currency */}
         <div className="space-y-1.5">
           <label className="text-xs font-medium text-slate-500">{t('display_currency_label')}</label>
           <Select
@@ -149,7 +227,6 @@ export default function MyPage() {
           </Select>
         </div>
 
-        {/* Exchange Rate Toggle */}
         {local.baseCurrency !== local.currency && (
           <div className="space-y-1">
             <div className="flex items-center justify-between">
@@ -174,12 +251,69 @@ export default function MyPage() {
           </div>
         )}
 
-        {/* Save Button */}
         {isDirty && (
           <Button onClick={handleSave} disabled={saving} className="w-full">
             {saving ? '...' : t('save')}
           </Button>
         )}
+      </div>
+
+      {/* Appearance */}
+      <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-4">
+        <div className="flex items-center gap-2">
+          <Palette size={16} className="text-slate-500" />
+          <h2 className="text-sm font-semibold text-slate-700">{t('appearance_section')}</h2>
+        </div>
+        <div className="space-y-2 pb-1">
+          <label className="text-xs font-medium text-slate-500">{t('accent_color_label')}</label>
+          <div className="flex flex-wrap gap-3">
+            {(
+              [
+                { color: 'blue',   hex: '#2563eb', label: 'Blue'   },
+                { color: 'purple', hex: '#9333ea', label: 'Purple' },
+                { color: 'green',  hex: '#16a34a', label: 'Green'  },
+                { color: 'rose',   hex: '#e11d48', label: 'Rose'   },
+                { color: 'pink',   hex: '#db2777', label: 'Pink'   },
+                { color: 'yellow', hex: '#eab308', label: 'Yellow' },
+                { color: 'black',  hex: '#343a40', label: 'Black'  },
+              ] as { color: AccentColor; hex: string; label: string }[]
+            ).map(({ color, hex, label }) => (
+              <button
+                key={color}
+                title={label}
+                onClick={() => user && setAccentColor(user.id, color)}
+                className={`w-8 h-8 rounded-full transition-transform hover:scale-110 ${
+                  settings.accentColor === color
+                    ? 'ring-2 ring-offset-2 ring-slate-400 scale-110'
+                    : ''
+                }`}
+                style={{ backgroundColor: hex }}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Tab Management */}
+      <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-4">
+        <div className="flex items-center gap-2">
+          <LayoutGrid size={16} className="text-slate-500" />
+          <h2 className="text-sm font-semibold text-slate-700">{t('tabs_section_title')}</h2>
+        </div>
+        <p className="text-xs text-slate-400">{t('tabs_section_hint')}</p>
+        <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+          <SortableContext items={tabs.map((t) => t.id)} strategy={verticalListSortingStrategy}>
+            {tabs.map((tab) => (
+              <SortableTabRow
+                key={tab.id}
+                tab={tab}
+                onToggle={(id) => user && toggleTab(user.id, id)}
+                t={t}
+              />
+            ))}
+          </SortableContext>
+        </DndContext>
+        <p className="text-xs text-slate-400 text-center pt-1">{t('tabs_drag_hint')}</p>
       </div>
 
       {/* Sign Out */}

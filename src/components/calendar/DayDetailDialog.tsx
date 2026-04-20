@@ -8,6 +8,7 @@ import {
 } from '@/components/ui/dialog'
 import { useCalendarStore } from '@/store/calendarStore'
 import AddEventDialog from './AddEventDialog'
+import EditEventDialog from './EditEventDialog'
 
 interface Props {
   date: string | null
@@ -62,6 +63,7 @@ export default function DayDetailDialog({ date, onClose }: Props) {
                         {event.time}
                       </span>
                     )}
+                    <EditEventDialog event={event} />
                     <Button
                       variant="ghost"
                       size="icon"

@@ -10,6 +10,10 @@ interface CalendarState {
     userId: string,
     data: { title: string; date: string; time?: string; color?: string; memo?: string }
   ) => Promise<void>
+  updateEvent: (
+    id: string,
+    data: { title: string; date: string; time?: string; color?: string; memo?: string }
+  ) => Promise<void>
   deleteEvent: (id: string) => Promise<void>
   subscribeRealtime: (userId: string) => () => void
 }
@@ -43,6 +47,24 @@ export const useCalendarStore = create<CalendarState>((set, get) => ({
       .single()
     if (data) {
       set((state) => ({ events: [...state.events, data] }))
+    }
+  },
+
+  updateEvent: async (id, eventData) => {
+    const { data } = await supabase
+      .from('calendar_events')
+      .update({
+        title: eventData.title,
+        date: eventData.date,
+        time: eventData.time ?? null,
+        color: eventData.color ?? '#2563eb',
+        memo: eventData.memo ?? null,
+      })
+      .eq('id', id)
+      .select()
+      .single()
+    if (data) {
+      set((state) => ({ events: state.events.map((e) => (e.id === id ? data : e)) }))
     }
   },
 

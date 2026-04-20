@@ -4,11 +4,14 @@ import type { SupportedLanguage } from '@/lib/translations/index'
 import type { CurrencyCode } from '@/lib/currencies'
 import { CURRENCY_MAP } from '@/lib/currencies'
 
+export type AccentColor = 'blue' | 'purple' | 'green' | 'rose' | 'pink' | 'yellow' | 'black'
+
 export interface AppSettings {
   language: SupportedLanguage
   currency: CurrencyCode
   baseCurrency: CurrencyCode
   useExchangeRate: boolean
+  accentColor: AccentColor
 }
 
 const DEFAULT_SETTINGS: AppSettings = {
@@ -16,6 +19,11 @@ const DEFAULT_SETTINGS: AppSettings = {
   currency: 'USD',
   baseCurrency: 'USD',
   useExchangeRate: false,
+  accentColor: 'blue',
+}
+
+function applyAccent(color: AccentColor) {
+  document.documentElement.setAttribute('data-accent', color)
 }
 
 interface AppSettingsState {
@@ -25,6 +33,7 @@ interface AppSettingsState {
   loading: boolean
   fetchSettings: (userId: string) => Promise<void>
   saveSettings: (userId: string, settings: AppSettings) => Promise<void>
+  setAccentColor: (userId: string, color: AccentColor) => Promise<void>
   fetchExchangeRates: () => Promise<void>
   convertAmount: (amount: number) => number
   formatAmount: (amount: number) => string
@@ -45,12 +54,15 @@ export const useAppSettingsStore = create<AppSettingsState>((set, get) => ({
       .maybeSingle()
 
     if (data) {
+      const accentColor = (data.accent_color as AccentColor) ?? DEFAULT_SETTINGS.accentColor
+      applyAccent(accentColor)
       set({
         settings: {
           language: (data.language as SupportedLanguage) ?? DEFAULT_SETTINGS.language,
           currency: (data.currency as CurrencyCode) ?? DEFAULT_SETTINGS.currency,
           baseCurrency: (data.base_currency as CurrencyCode) ?? DEFAULT_SETTINGS.baseCurrency,
           useExchangeRate: data.use_exchange_rate ?? false,
+          accentColor,
         },
         loading: false,
       })
@@ -69,12 +81,24 @@ export const useAppSettingsStore = create<AppSettingsState>((set, get) => ({
           currency: settings.currency,
           base_currency: settings.baseCurrency,
           use_exchange_rate: settings.useExchangeRate,
+          accent_color: settings.accentColor,
           updated_at: new Date().toISOString(),
         },
         { onConflict: 'user_id' }
       )
     if (error) throw new Error(error.message)
     set({ settings })
+  },
+
+  setAccentColor: async (userId, color) => {
+    applyAccent(color)
+    set((s) => ({ settings: { ...s.settings, accentColor: color } }))
+    await supabase
+      .from('app_settings')
+      .upsert(
+        { user_id: userId, accent_color: color, updated_at: new Date().toISOString() },
+        { onConflict: 'user_id' }
+      )
   },
 
   fetchExchangeRates: async () => {

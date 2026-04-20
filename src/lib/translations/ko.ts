@@ -5,6 +5,10 @@ const ko = {
   nav_habits: '습관',
   nav_budget: '예산',
   nav_my: '마이',
+  nav_news: '뉴스',
+  nav_stock: '주식',
+  nav_mood: '무드',
+  nav_logs: '로그',
 
   // My Page
   my_title: '마이',
@@ -21,6 +25,8 @@ const ko = {
   updating_rates: '환율 업데이트 중...',
   save: '저장',
   cancel: '취소',
+  appearance_section: '외관',
+  accent_color_label: '강조 색상',
 
   // Budget Page
   budget_title: '예산',
@@ -75,6 +81,76 @@ const ko = {
   calendar_expenses: '지출',
   calendar_no_events: '일정 없음',
   calendar_no_todos: '할 일 없음',
+
+  // Tab Management
+  tabs_section_title: '탭 관리',
+  tabs_section_hint: '네비게이션 바에 표시할 탭을 선택하세요',
+  tabs_drag_hint: '드래그하여 순서 변경',
+
+  // News Page
+  news_title: '뉴스',
+  news_refresh: '새로고침',
+  news_loading: '뉴스 불러오는 중...',
+  news_error: '뉴스를 불러오지 못했습니다',
+  news_no_key: 'News API 키가 설정되지 않았습니다',
+  news_read_more: '더 보기',
+  news_cat_general: '일반',
+  news_cat_business: '비즈니스',
+  news_cat_technology: '기술',
+  news_cat_sports: '스포츠',
+  news_cat_entertainment: '엔터테인먼트',
+  news_cat_health: '건강',
+
+  // Stock Page
+  stock_title: '주식',
+  stock_add_placeholder: '종목 추가 (예: AAPL)',
+  stock_add_btn: '추가',
+  stock_remove: '삭제',
+  stock_loading: '불러오는 중...',
+  stock_error: '불러오기 실패',
+  stock_no_key: 'Alpha Vantage API 키가 설정되지 않았습니다',
+  stock_last_updated: '업데이트',
+  stock_rate_limit: '무료 플랜: 하루 25건. 데이터가 캐시될 수 있습니다.',
+  stock_watchlist_empty: '관심 종목이 없습니다',
+
+  // Mood Page
+  mood_title: '무드',
+  mood_today: '오늘',
+  mood_pick_emoji: '오늘의 이모지 선택',
+  mood_add_note: '메모 추가 (선택)',
+  mood_save: '저장',
+  mood_edit: '수정',
+  mood_delete: '삭제',
+  mood_no_entry: '기록 없음',
+  mood_dialog_title: '오늘 기분이 어때요?',
+  mood_note_placeholder: '오늘 하루를 기록해보세요...',
+
+  // Logs Page
+  logs_title: '로그',
+  logs_add: '로그 추가',
+  logs_empty: '아직 로그가 없습니다',
+  logs_empty_hint: '시청하거나 읽은 것들을 기록해보세요!',
+  logs_cat_all: '전체',
+  logs_cat_drama: '드라마',
+  logs_cat_anime: '애니메이션',
+  logs_cat_comic: '만화',
+  logs_cat_movie: '영화',
+  logs_cat_book: '책',
+  logs_cat_game: '게임',
+  logs_cat_other: '기타',
+  logs_title_label: '제목',
+  logs_category_label: '카테고리',
+  logs_period_label: '기간',
+  logs_start_date: '시작일',
+  logs_end_date: '종료일',
+  logs_rating_label: '평점',
+  logs_memo_label: '메모',
+  logs_image_label: '커버 이미지',
+  logs_image_upload: '이미지 업로드',
+  logs_save: '저장',
+  logs_edit: '수정',
+  logs_delete: '삭제',
+  logs_delete_confirm: '이 로그를 삭제하시겠습니까?',
 } as const
 
 export default ko

@@ -1,21 +1,33 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
-import { Calendar, Heart, DollarSign, Star, LogOut, User } from 'lucide-react'
+import {
+  Calendar, Heart, DollarSign, Star, LogOut, User,
+  Newspaper, TrendingUp, Smile, BookOpen, type LucideIcon,
+} from 'lucide-react'
 import { useAuthStore } from '@/store/authStore'
+import { useTabSettingsStore } from '@/store/tabSettingsStore'
 import { Button } from '@/components/ui/button'
-import { useT } from '@/lib/translations/index'
+import { useT, type TranslationKey } from '@/lib/translations/index'
+
+const ICON_MAP: Record<string, LucideIcon> = {
+  Calendar,
+  Heart,
+  Star,
+  DollarSign,
+  Newspaper,
+  TrendingUp,
+  Smile,
+  BookOpen,
+}
 
 export default function AppShell() {
   const signOut = useAuthStore((s) => s.signOut)
   const navigate = useNavigate()
   const t = useT()
+  const tabs = useTabSettingsStore((s) => s.tabs)
 
-  const navItems = [
-    { to: '/',       label: t('nav_calendar'), icon: Calendar,    exact: true },
-    { to: '/health', label: t('nav_health'),   icon: Heart,       exact: false },
-    { to: '/habits', label: t('nav_habits'),   icon: Star,        exact: false },
-    { to: '/budget', label: t('nav_budget'),   icon: DollarSign,  exact: false },
-    { to: '/my',     label: t('nav_my'),       icon: User,        exact: false },
-  ]
+  const enabledTabs = tabs
+    .filter((tab) => tab.enabled)
+    .sort((a, b) => a.order - b.order)
 
   const handleSignOut = async () => {
     await signOut()
@@ -27,26 +39,43 @@ export default function AppShell() {
       {/* Desktop sidebar */}
       <aside className="hidden md:flex flex-col w-56 bg-white border-r border-slate-200 fixed inset-y-0 left-0 z-10">
         <div className="p-5 border-b border-slate-200">
-          <h1 className="text-xl font-bold text-blue-600">Happy Habit</h1>
+          <h1 className="text-xl font-bold text-accent-600">Happy Habit</h1>
         </div>
-        <nav className="flex-1 p-3 space-y-1">
-          {navItems.map(({ to, label, icon: Icon, exact }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={exact}
-              className={({ isActive }) =>
-                `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
-                  isActive
-                    ? 'bg-blue-50 text-blue-600'
-                    : 'text-slate-600 hover:bg-slate-100'
-                }`
-              }
-            >
-              <Icon size={18} />
-              {label}
-            </NavLink>
-          ))}
+        <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
+          {enabledTabs.map((tab) => {
+            const Icon = ICON_MAP[tab.iconName] ?? Calendar
+            return (
+              <NavLink
+                key={tab.id}
+                to={tab.path}
+                end={tab.path === '/'}
+                className={({ isActive }) =>
+                  `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                    isActive
+                      ? 'bg-accent-50 text-accent-600'
+                      : 'text-slate-600 hover:bg-slate-100'
+                  }`
+                }
+              >
+                <Icon size={18} />
+                {t(tab.labelKey as TranslationKey)}
+              </NavLink>
+            )
+          })}
+          {/* My tab always at bottom */}
+          <NavLink
+            to="/my"
+            className={({ isActive }) =>
+              `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                isActive
+                  ? 'bg-accent-50 text-accent-600'
+                  : 'text-slate-600 hover:bg-slate-100'
+              }`
+            }
+          >
+            <User size={18} />
+            {t('nav_my')}
+          </NavLink>
         </nav>
         <div className="p-3 border-t border-slate-200">
           <Button
@@ -69,24 +98,40 @@ export default function AppShell() {
       </main>
 
       {/* Mobile bottom tab bar */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-50">
-        <div className="flex">
-          {navItems.map(({ to, label, icon: Icon, exact }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={exact}
-              className={({ isActive }) =>
-                `flex-1 flex flex-col items-center gap-1 py-2.5 text-xs font-medium transition-colors ${
-                  isActive ? 'text-blue-600' : 'text-slate-400'
-                }`
-              }
-            >
-              <Icon size={20} />
-              <span>{label}</span>
-            </NavLink>
-          ))}
+      <nav className="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-50 flex">
+        {/* Scrollable enabled tabs */}
+        <div className="flex-1 flex overflow-x-auto scrollbar-none">
+          {enabledTabs.map((tab) => {
+            const Icon = ICON_MAP[tab.iconName] ?? Calendar
+            return (
+              <NavLink
+                key={tab.id}
+                to={tab.path}
+                end={tab.path === '/'}
+                className={({ isActive }) =>
+                  `flex-none flex flex-col items-center gap-1 px-3 py-2.5 text-xs font-medium transition-colors min-w-[56px] ${
+                    isActive ? 'text-accent-600' : 'text-slate-400'
+                  }`
+                }
+              >
+                <Icon size={20} />
+                <span className="truncate max-w-[52px]">{t(tab.labelKey as TranslationKey)}</span>
+              </NavLink>
+            )
+          })}
         </div>
+        {/* My tab always fixed at right */}
+        <NavLink
+          to="/my"
+          className={({ isActive }) =>
+            `flex-none flex flex-col items-center gap-1 px-3 py-2.5 text-xs font-medium transition-colors min-w-[56px] border-l border-slate-200 ${
+              isActive ? 'text-accent-600' : 'text-slate-400'
+            }`
+          }
+        >
+          <User size={20} />
+          <span>{t('nav_my')}</span>
+        </NavLink>
       </nav>
     </div>
   )

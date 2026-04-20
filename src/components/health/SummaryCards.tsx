@@ -24,8 +24,8 @@ export default function SummaryCards({
       icon: Scale,
       label: 'Weight',
       value: todayWeight ? `${todayWeight.weight_kg} kg` : '—',
-      color: 'text-blue-500',
-      bg: 'bg-blue-50',
+      color: 'text-accent-500',
+      bg: 'bg-accent-50',
     },
     {
       icon: Flame,

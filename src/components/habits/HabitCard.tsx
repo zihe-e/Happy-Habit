@@ -43,7 +43,7 @@ export default function HabitCard({ habit, weekDays }: Props) {
           <Button
             variant="ghost"
             size="icon"
-            className="h-7 w-7 text-slate-400 hover:text-blue-500"
+            className="h-7 w-7 text-slate-400 hover:text-accent-500"
             onClick={() => setEditOpen(true)}
           >
             <Pencil size={13} />

@@ -5,6 +5,10 @@ const ja = {
   nav_habits: '習慣',
   nav_budget: '予算',
   nav_my: 'マイ',
+  nav_news: 'ニュース',
+  nav_stock: '株式',
+  nav_mood: 'ムード',
+  nav_logs: 'ログ',
 
   // My Page
   my_title: 'マイ',
@@ -21,6 +25,8 @@ const ja = {
   updating_rates: 'レート更新中...',
   save: '保存',
   cancel: 'キャンセル',
+  appearance_section: '外観',
+  accent_color_label: 'アクセントカラー',
 
   // Budget Page
   budget_title: '予算',
@@ -75,6 +81,76 @@ const ja = {
   calendar_expenses: '支出',
   calendar_no_events: 'イベントなし',
   calendar_no_todos: 'タスクなし',
+
+  // Tab Management
+  tabs_section_title: 'タブ管理',
+  tabs_section_hint: 'ナビゲーションバーに表示するタブを選択',
+  tabs_drag_hint: 'ドラッグで並び替え',
+
+  // News Page
+  news_title: 'ニュース',
+  news_refresh: '更新',
+  news_loading: 'ニュース読み込み中...',
+  news_error: 'ニュースを読み込めませんでした',
+  news_no_key: 'News APIキーが設定されていません',
+  news_read_more: '続きを読む',
+  news_cat_general: '一般',
+  news_cat_business: 'ビジネス',
+  news_cat_technology: 'テクノロジー',
+  news_cat_sports: 'スポーツ',
+  news_cat_entertainment: 'エンタメ',
+  news_cat_health: '健康',
+
+  // Stock Page
+  stock_title: '株式',
+  stock_add_placeholder: '銘柄追加 (例: AAPL)',
+  stock_add_btn: '追加',
+  stock_remove: '削除',
+  stock_loading: '読み込み中...',
+  stock_error: '取得失敗',
+  stock_no_key: 'Alpha Vantage APIキーが設定されていません',
+  stock_last_updated: '更新',
+  stock_rate_limit: '無料プラン: 1日25件。データがキャッシュされる場合があります。',
+  stock_watchlist_empty: 'ウォッチリストが空です',
+
+  // Mood Page
+  mood_title: 'ムード',
+  mood_today: '今日',
+  mood_pick_emoji: '今日の絵文字を選んでください',
+  mood_add_note: 'メモを追加（任意）',
+  mood_save: '保存',
+  mood_edit: '編集',
+  mood_delete: '削除',
+  mood_no_entry: '記録なし',
+  mood_dialog_title: '今日の気分は？',
+  mood_note_placeholder: '今日を振り返って...',
+
+  // Logs Page
+  logs_title: 'ログ',
+  logs_add: 'ログを追加',
+  logs_empty: 'まだログがありません',
+  logs_empty_hint: '見たり読んだりしたものを記録しましょう！',
+  logs_cat_all: 'すべて',
+  logs_cat_drama: 'ドラマ',
+  logs_cat_anime: 'アニメ',
+  logs_cat_comic: '漫画',
+  logs_cat_movie: '映画',
+  logs_cat_book: '本',
+  logs_cat_game: 'ゲーム',
+  logs_cat_other: 'その他',
+  logs_title_label: 'タイトル',
+  logs_category_label: 'カテゴリ',
+  logs_period_label: '期間',
+  logs_start_date: '開始日',
+  logs_end_date: '終了日',
+  logs_rating_label: '評価',
+  logs_memo_label: 'メモ',
+  logs_image_label: 'カバー画像',
+  logs_image_upload: '画像をアップロード',
+  logs_save: '保存',
+  logs_edit: '編集',
+  logs_delete: '削除',
+  logs_delete_confirm: 'このログを削除しますか？',
 } as const
 
 export default ja

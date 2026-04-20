@@ -16,6 +16,16 @@ interface BudgetState {
       date: string
     }
   ) => Promise<void>
+  updateTransaction: (
+    id: string,
+    data: {
+      amount: number
+      category: string
+      description: string
+      type: 'income' | 'expense' | 'deposit' | 'debt' | 'stock'
+      date: string
+    }
+  ) => Promise<void>
   deleteTransaction: (id: string) => Promise<void>
   subscribeRealtime: (userId: string) => () => void
 }
@@ -42,6 +52,20 @@ export const useBudgetStore = create<BudgetState>((set, get) => ({
       .single()
     if (data) {
       set((state) => ({ transactions: [data, ...state.transactions] }))
+    }
+  },
+
+  updateTransaction: async (id, txData) => {
+    const { data } = await supabase
+      .from('budget_transactions')
+      .update(txData)
+      .eq('id', id)
+      .select()
+      .single()
+    if (data) {
+      set((state) => ({
+        transactions: state.transactions.map((t) => (t.id === id ? data : t)),
+      }))
     }
   },
 

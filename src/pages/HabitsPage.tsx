@@ -235,7 +235,7 @@ export default function HabitsPage() {
               <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-widest">
                 {t('habits_daily_habits')}
               </span>
-              <ProgressRing percent={todayPercent} size={110} strokeWidth={11} color="#93c5fd">
+              <ProgressRing percent={todayPercent} size={110} strokeWidth={11} color="var(--accent-300)">
                 <span className="text-xl font-bold text-slate-800">{todayPercent}%</span>
               </ProgressRing>
               <span className="text-xs text-slate-400">{t('habits_today_completion')}</span>
@@ -253,7 +253,7 @@ export default function HabitsPage() {
                 </div>
                 <div className="w-full bg-slate-100 rounded-full h-2">
                   <div
-                    className="h-2 rounded-full bg-blue-300 transition-all duration-500"
+                    className="h-2 rounded-full bg-accent-300 transition-all duration-500"
                     style={{ width: `${Math.min(monthPercent, 100)}%` }}
                   />
                 </div>
@@ -268,11 +268,11 @@ export default function HabitsPage() {
               <table className="border-collapse text-xs" style={{ minWidth: 'max-content' }}>
                 <thead>
                   {/* Row 1: habit name | goal | WEEK 1 … WEEK N */}
-                  <tr style={{ backgroundColor: '#dbeafe' }}>
+                  <tr style={{ backgroundColor: 'var(--accent-100)' }}>
                     <th
                       rowSpan={2}
                       className="sticky left-0 text-left px-4 py-2.5 font-semibold text-slate-600 min-w-[150px] align-middle"
-                      style={{ backgroundColor: '#dbeafe' }}
+                      style={{ backgroundColor: 'var(--accent-100)' }}
                     >
                       {t('habits_daily_habits')}
                     </th>
@@ -286,14 +286,14 @@ export default function HabitsPage() {
                       <th
                         key={wg.label}
                         colSpan={wg.count}
-                        className="py-2 text-center font-semibold text-slate-500 tracking-widest text-[10px] border-l border-blue-200"
+                        className="py-2 text-center font-semibold text-slate-500 tracking-widest text-[10px] border-l border-accent-200"
                       >
                         {wg.label}
                       </th>
                     ))}
                   </tr>
                   {/* Row 2: day-of-week labels */}
-                  <tr style={{ backgroundColor: '#dbeafe' }}>
+                  <tr style={{ backgroundColor: 'var(--accent-100)' }}>
                     {weekGroups.map((wg) =>
                       wg.slots.map((s) => {
                         const isToday = s.dateStr === todayStr
@@ -304,9 +304,9 @@ export default function HabitsPage() {
                             key={s.dateStr}
                             className={`py-1.5 text-center font-normal min-w-[28px] text-[11px] ${
                               isToday
-                                ? 'text-blue-600 font-bold'
+                                ? 'text-accent-600 font-bold'
                                 : isWeekend
-                                ? 'text-blue-300'
+                                ? 'text-accent-300'
                                 : 'text-slate-400'
                             }`}
                           >
@@ -336,7 +336,7 @@ export default function HabitsPage() {
                             <div className="ml-auto flex items-center gap-0.5 flex-shrink-0">
                               <button
                                 onClick={() => setEditingHabit(habit)}
-                                className="text-slate-200 hover:text-blue-400 transition-colors"
+                                className="text-slate-200 hover:text-accent-400 transition-colors"
                               >
                                 <Pencil size={10} />
                               </button>
@@ -392,14 +392,14 @@ export default function HabitsPage() {
                           <path
                             d={graphData.path}
                             fill="none"
-                            stroke="#60a5fa"
+                            stroke="var(--accent-400)"
                             strokeWidth="2"
                             strokeLinecap="round"
                             strokeLinejoin="round"
                           />
                         )}
                         {graphData.pts.map((p, i) => (
-                          <circle key={i} cx={p.x} cy={p.y} r={2.5} fill="#60a5fa" />
+                          <circle key={i} cx={p.x} cy={p.y} r={2.5} fill="var(--accent-400)" />
                         ))}
                       </svg>
                     </td>
@@ -489,7 +489,7 @@ export default function HabitsPage() {
                             <div
                               key={i}
                               className="flex-1 rounded-sm"
-                              style={{ height: barH, backgroundColor: '#93c5fd' }}
+                              style={{ height: barH, backgroundColor: 'var(--accent-300)' }}
                             />
                           )
                         })}
@@ -516,7 +516,7 @@ export default function HabitsPage() {
             <div className="flex items-center gap-6 overflow-x-auto">
               {/* Overall donut */}
               <div className="flex flex-col items-center gap-2 flex-shrink-0">
-                <ProgressRing percent={overallWeeklyPct} size={100} strokeWidth={10} color="#60a5fa">
+                <ProgressRing percent={overallWeeklyPct} size={100} strokeWidth={10} color="var(--accent-400)">
                   <span className="text-lg font-bold text-slate-800">{overallWeeklyPct}%</span>
                 </ProgressRing>
                 <span className="text-[10px] text-slate-400 uppercase tracking-widest">{t('habits_overall')}</span>
@@ -532,7 +532,7 @@ export default function HabitsPage() {
               {/* Per-week donuts */}
               <div className="flex gap-6 flex-wrap">
                 {weeklyStats.map((ws) => {
-                  const ringColor = ws.pct >= 80 ? '#3b82f6' : ws.pct >= 50 ? '#93c5fd' : '#cbd5e1'
+                  const ringColor = ws.pct >= 80 ? 'var(--accent-500)' : ws.pct >= 50 ? 'var(--accent-300)' : '#cbd5e1'
                   return (
                     <div key={ws.label} className="flex flex-col items-center gap-1.5">
                       <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-widest">

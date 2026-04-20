@@ -102,7 +102,7 @@ export default function HealthPage() {
       <div className="flex gap-2">
         <Button
           variant="outline"
-          className="flex-1 gap-1.5 text-sm rounded-xl border-blue-200 text-blue-600 hover:bg-blue-50"
+          className="flex-1 gap-1.5 text-sm rounded-xl border-accent-200 text-accent-600 hover:bg-accent-50"
           onClick={() => setMealOpen(true)}
         >
           <UtensilsCrossed size={15} />

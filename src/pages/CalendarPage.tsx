@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ChevronLeft, ChevronRight, Clock, Trash2 } from 'lucide-react'
+import EditEventDialog from '@/components/calendar/EditEventDialog'
 import { Button } from '@/components/ui/button'
 import { useCalendarStore } from '@/store/calendarStore'
 import { useTodoStore } from '@/store/todoStore'
@@ -156,19 +157,19 @@ export default function CalendarPage() {
                     className={`
                       aspect-square flex flex-col items-start justify-start pt-1 px-1 rounded-lg
                       transition-colors relative text-left
-                      ${isToday ? 'bg-blue-600 text-white font-bold' : ''}
-                      ${isSelected && !isToday ? 'bg-blue-50 ring-1 ring-blue-300' : ''}
+                      ${isToday ? 'bg-accent-600 text-white font-bold' : ''}
+                      ${isSelected && !isToday ? 'bg-accent-50 ring-1 ring-accent-300' : ''}
                       ${!isToday && !isSelected ? 'hover:bg-slate-100 text-slate-700' : ''}
                     `}
                   >
                     <span className="text-xs leading-none">{day}</span>
                     {dayTodos.length > 0 && (
-                      <span className={`text-[9px] leading-tight ${isToday ? 'text-blue-100' : 'text-slate-500'}`}>
+                      <span className={`text-[9px] leading-tight ${isToday ? 'text-accent-100' : 'text-slate-500'}`}>
                         {dayTodos.length} task{dayTodos.length > 1 ? 's' : ''}
                       </span>
                     )}
                     {dayExpense > 0 && (
-                      <span className={`text-[9px] leading-tight ${isToday ? 'text-blue-100' : 'text-emerald-600'}`}>
+                      <span className={`text-[9px] leading-tight ${isToday ? 'text-accent-100' : 'text-emerald-600'}`}>
                         ${dayExpense % 1 === 0 ? dayExpense : dayExpense.toFixed(0)}
                       </span>
                     )}
@@ -192,11 +193,11 @@ export default function CalendarPage() {
           {/* Legend */}
           <div className="flex gap-4 text-xs text-slate-500">
             <div className="flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-blue-600" />
+              <span className="h-2 w-2 rounded-full bg-accent-600" />
               Events
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-blue-400" />
+              <span className="h-2 w-2 rounded-full bg-accent-400" />
               Tasks
             </div>
             <div className="flex items-center gap-1.5">
@@ -240,6 +241,7 @@ export default function CalendarPage() {
                             {event.time}
                           </span>
                         )}
+                        <EditEventDialog event={event} />
                         <Button
                           variant="ghost"
                           size="icon"
@@ -270,7 +272,7 @@ export default function CalendarPage() {
               <ul className="space-y-1.5">
                 {todayTodos.map((t) => (
                   <li key={t.id} className="flex items-center gap-2 text-sm">
-                    <span className={`h-1.5 w-1.5 rounded-full flex-shrink-0 ${t.completed ? 'bg-green-500' : 'bg-blue-400'}`} />
+                    <span className={`h-1.5 w-1.5 rounded-full flex-shrink-0 ${t.completed ? 'bg-green-500' : 'bg-accent-400'}`} />
                     <span className={t.completed ? 'line-through text-slate-400 flex-1 truncate' : 'text-slate-700 flex-1 truncate'}>
                       {t.title}
                     </span>

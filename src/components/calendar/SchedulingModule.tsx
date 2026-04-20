@@ -138,12 +138,12 @@ export default function SchedulingModule({
               key={todo.id}
               onClick={() => setSelectedTodoId(todo.id === selectedTodoId ? null : todo.id)}
               className={`w-full grid grid-cols-[16px_1fr_64px_60px_72px] gap-2 px-4 py-2.5 text-left text-sm transition-colors border-b border-slate-50 hover:bg-slate-50 ${
-                todo.id === selectedTodoId ? 'bg-blue-50 border-blue-100' : ''
+                todo.id === selectedTodoId ? 'bg-accent-50 border-accent-100' : ''
               }`}
             >
               <span
                 className={`mt-0.5 h-3 w-3 rounded-full flex-shrink-0 ${
-                  todo.completed ? 'bg-green-500' : 'bg-blue-400'
+                  todo.completed ? 'bg-green-500' : 'bg-accent-400'
                 }`}
               />
               <span

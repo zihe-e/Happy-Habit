@@ -1,5 +1,90 @@
 @import "tailwindcss";
 
+/* Accent color palettes — applied via data-accent on <html> */
+:root,
+[data-accent="blue"] {
+  --accent-50:  #eff6ff;
+  --accent-100: #dbeafe;
+  --accent-200: #bfdbfe;
+  --accent-300: #93c5fd;
+  --accent-400: #60a5fa;
+  --accent-500: #3b82f6;
+  --accent-600: #2563eb;
+  --accent-700: #1d4ed8;
+}
+[data-accent="purple"] {
+  --accent-50:  #faf5ff;
+  --accent-100: #f3e8ff;
+  --accent-200: #e9d5ff;
+  --accent-300: #d8b4fe;
+  --accent-400: #c084fc;
+  --accent-500: #a855f7;
+  --accent-600: #9333ea;
+  --accent-700: #7e22ce;
+}
+[data-accent="green"] {
+  --accent-50:  #f0fdf4;
+  --accent-100: #dcfce7;
+  --accent-200: #bbf7d0;
+  --accent-300: #86efac;
+  --accent-400: #4ade80;
+  --accent-500: #22c55e;
+  --accent-600: #16a34a;
+  --accent-700: #15803d;
+}
+[data-accent="rose"] {
+  --accent-50:  #fff1f2;
+  --accent-100: #ffe4e6;
+  --accent-200: #fecdd3;
+  --accent-300: #fda4af;
+  --accent-400: #fb7185;
+  --accent-500: #f43f5e;
+  --accent-600: #e11d48;
+  --accent-700: #be123c;
+}
+[data-accent="pink"] {
+  --accent-50:  #fdf2f8;
+  --accent-100: #fce7f3;
+  --accent-200: #fbcfe8;
+  --accent-300: #f9a8d4;
+  --accent-400: #f472b6;
+  --accent-500: #ec4899;
+  --accent-600: #db2777;
+  --accent-700: #be185d;
+}
+[data-accent="yellow"] {
+  --accent-50:  #fefce8;
+  --accent-100: #fef9c3;
+  --accent-200: #fef08a;
+  --accent-300: #fde047;
+  --accent-400: #facc15;
+  --accent-500: #eab308;
+  --accent-600: #ca8a04;
+  --accent-700: #a16207;
+}
+[data-accent="black"] {
+  --accent-50:  #f8f9fa;
+  --accent-100: #e9ecef;
+  --accent-200: #dee2e6;
+  --accent-300: #adb5bd;
+  --accent-400: #6c757d;
+  --accent-500: #495057;
+  --accent-600: #343a40;
+  --accent-700: #212529;
+}
+
+/* Register accent-* as Tailwind color utilities */
+@theme {
+  --color-accent-50:  var(--accent-50);
+  --color-accent-100: var(--accent-100);
+  --color-accent-200: var(--accent-200);
+  --color-accent-300: var(--accent-300);
+  --color-accent-400: var(--accent-400);
+  --color-accent-500: var(--accent-500);
+  --color-accent-600: var(--accent-600);
+  --color-accent-700: var(--accent-700);
+}
+
 html, body {
   overflow-x: hidden;
   max-width: 100vw;
@@ -7,6 +92,6 @@ html, body {
 
 .dot-grid {
   background-color: #ffffff;
-  background-image: radial-gradient(circle, #bfdbfe 1px, transparent 1px);
+  background-image: radial-gradient(circle, var(--accent-200) 1px, transparent 1px);
   background-size: 24px 24px;
 }
